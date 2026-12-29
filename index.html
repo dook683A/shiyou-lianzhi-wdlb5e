@@ -2071,6 +2071,100 @@ ul .qb-line + .qb-line, .qbody li .qb-line + .qb-line { border-top: 0; margin-to
   .qbody p, .qbody li { font-size: 14.5px; line-height: 1.78; }
 }
 </style>
+
+<style id="v8-petro-polish">
+/* === P0 Fix: Topbar never clips right-side theme button at 1280~1440px === */
+.topbar-inner { gap: 8px; padding: 8px 14px; }
+.nav { min-width: 0; gap: 2px; }
+.nav a { padding: 6px 7.5px; font-size: 13px; }
+.top-actions { gap: 5px; flex-shrink: 0; }
+.tbtn { padding: 6px 8px; font-size: 12.5px; }
+@media (max-width: 1460px) { .tbtn .lbl { display: none; } }
+
+/* === P0 Fix: Responsive weight bar & mobile table without clipping === */
+.wbar em { font-style: normal; }
+.wbar .w-sm { display: none; }
+@media (max-width: 680px) {
+  .wbar .w-full { display: none; }
+  .wbar .w-sm { display: inline; font-size: 11px; letter-spacing: -0.02em; }
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tb { min-width: 0 !important; width: 100%; font-size: 12.5px; }
+  table.tb th, table.tb td { padding: 6px 7px; word-break: break-word; }
+  table.tb th { white-space: normal; }
+}
+
+/* === P1: Stacked horizontal fractions (.frac) === */
+.frac {
+  display: inline-flex; flex-direction: column; align-items: stretch;
+  vertical-align: middle; text-align: center; margin: 0 3px; line-height: 1.15;
+  font-size: 0.92em;
+}
+.frac .num { display: block; padding: 0 4px 2px; border-bottom: 1.5px solid currentColor; }
+.frac .den { display: block; padding: 2px 4px 0; }
+
+/* === P1: Clickable Formula Symbols + Floating Definition Popover === */
+.var-tok {
+  cursor: pointer; border-bottom: 1.5px dotted var(--brand2, #0f6b74);
+  padding: 0 1px; border-radius: 3px; transition: background .15s;
+}
+.var-tok:hover, .var-tok.active {
+  background: color-mix(in srgb, var(--brand2, #0f6b74) 16%, transparent);
+}
+#varPopover {
+  position: fixed; z-index: 9999; width: min(320px, calc(100vw - 24px));
+  background: var(--card, #fff); color: var(--ink, #1b2428);
+  border: 1.5px solid var(--brand2, #0f6b74); border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.22); padding: 12px 14px;
+  display: none; font-size: 13px; line-height: 1.65;
+}
+#varPopover.open { display: block; }
+.vp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.vp-sym { font-family: var(--mono, monospace); font-size: 15px; font-weight: 800; color: var(--brand2, #0f6b74); }
+.vp-unit { font-size: 11.5px; padding: 2px 7px; border-radius: 999px; background: var(--card2, #f1ede4); color: var(--ink2, #4b575c); font-weight: 700; }
+.vp-close { border: 0; background: transparent; color: var(--muted, #6a7478); font-size: 16px; cursor: pointer; padding: 0 4px; }
+.vp-name { font-weight: 700; color: var(--ink, #1b2428); margin-bottom: 4px; }
+.vp-tip { font-size: 12px; color: var(--ink2, #4b575c); background: var(--card2, #f5f2ea); padding: 6px 8px; border-radius: 7px; margin-top: 6px; line-height: 1.7; }
+
+/* === P1: Four-Subject Quick Switcher === */
+.suite-wrap { position: relative; }
+.suite-menu {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 260;
+  width: 236px; background: var(--card, #fff); border: 1px solid var(--line, #d4cfc4);
+  border-radius: 12px; box-shadow: 0 12px 28px rgba(0,0,0,.18);
+  padding: 6px; display: none; flex-direction: column; gap: 3px;
+}
+.suite-wrap.open .suite-menu { display: flex; }
+.suite-head { font-size: 11px; font-weight: 700; color: var(--muted, #6b7280); padding: 4px 8px 5px; border-bottom: 1px solid var(--line2, #e5e0d5); margin-bottom: 2px; }
+.suite-menu a {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 9px; border-radius: 8px; font-size: 13px; font-weight: 700;
+  color: var(--ink, #1f2937); text-decoration: none;
+}
+.suite-menu a:hover { background: var(--card2, #f3efe6); }
+.suite-menu a.cur { background: color-mix(in srgb, var(--brand2, #0f6b74) 14%, transparent); color: var(--brand2, #0f6b74); }
+.suite-menu a em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--muted, #6b7280); }
+
+/* === P1: Mobile Fixed 5-Button Bottom Nav Bar (matches Thermo UX!) === */
+.mob-bnav { display: none; }
+@media (max-width: 720px) {
+  .page { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important; }
+  .mob-bnav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    background: var(--card, #fff); border-top: 1px solid var(--line, #d4cfc4);
+    padding: 4px 4px calc(5px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -4px 16px rgba(0,0,0,.08);
+  }
+  .mob-bnav button, .mob-bnav a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    border: 0; background: transparent; color: var(--ink2, #4b575c);
+    font-size: 10.5px; font-weight: 700; padding: 5px 2px; border-radius: 8px; text-decoration: none; cursor: pointer;
+  }
+  .mob-bnav .mi { font-size: 16px; line-height: 1.1; }
+  .mob-bnav .on { color: var(--brand2, #0f6b74); background: color-mix(in srgb, var(--brand2, #0f6b74) 11%, transparent); }
+}
+</style>
+
 </head>
 <body>
 <header class="topbar">
@@ -2094,6 +2188,16 @@ ul .qb-line + .qb-line, .qbody li .qb-line + .qb-line { border-top: 0; margin-to
       <a href="#gallery" data-nav="gallery">原图库</a>
     </nav>
     <div class="top-actions">
+      <div class="suite-wrap" id="suiteWrap">
+        <button class="tbtn suite-btn" id="suiteBtn" type="button" title="切换其他三门化工期末复习工作台" aria-expanded="false"><span>📚</span><span class="lbl">四科</span>▾</button>
+        <div class="suite-menu" id="suiteMenu" role="menu">
+          <div class="suite-head">四科期末工作台一键互切</div>
+          <a href="https://dook683a.github.io/huagong-relixue-orzw70/"><span>🔥 化工热力学</span><em>闭卷 120m</em></a>
+          <a href="https://dook683a.github.io/huagong-fenli-2notfv/"><span>⚗️ 化工分离过程</span><em>24+52+24</em></a>
+          <a href="https://dook683a.github.io/shiyou-lianzhi-wdlb5e/" class="cur"><span>🛢️ 石油炼制工程</span><em>当前</em></a>
+          <a href="https://dook683a.github.io/huagong-yuanli-fpokn2/"><span>🏗️ 化工原理（下）</span><em>塔图式联动</em></a>
+        </div>
+      </div>
       <button class="tbtn sync-btn" id="btnSync" title="云备份：正在连接…" aria-label="云备份"><span>☁</span><span class="lbl">云备份</span><span class="sync-dot" aria-hidden="true"></span></button>
       <button class="tbtn" id="clozeBtn" title="闭卷遮罩：遮住答案与数值，悬停/点按临时显现"><span>◐</span><span class="lbl">遮罩</span></button>
       <button class="tbtn" id="drawerBtn" title="原图抽屉：打开课件原图（可输入页码跳转）"><span>▤</span><span class="lbl">原图</span></button>
@@ -2103,6 +2207,7 @@ ul .qb-line + .qb-line, .qbody li .qb-line + .qb-line { border-top: 0; margin-to
 </header>
 
 <main class="page">
+<div id="bootFallback" style="max-width:680px;margin:20px auto;padding:16px 18px;border:1px solid #d4cfc4;border-radius:12px;background:#fff;color:#222;font-size:14px;line-height:1.7"><b>请在系统浏览器（Edge / Chrome / Safari）中打开本复习工作台</b>：若此提示未自动消失，说明当前内置预览器禁用了本地脚本。</div>
   <section class="view" id="view-home"><div class="page-head">
   <div>
     <div class="crumb">期末复习 · 总览</div>
@@ -2121,18 +2226,18 @@ ul .qb-line + .qb-line, .qbody li .qb-line + .qb-line { border-top: 0; margin-to
   <div class="hero-card">
     <h2 style="font-family:var(--serif);margin:0 0 4px;font-size:19px">分值权重与题型结构 <span class="h-note" style="font-weight:400">来自 P52 手写“期末50分”＋ 思考题题量分布</span></h2>
     <div class="wbar" aria-label="复习权重示意">
-      <span class="w5" style="flex:50">第5章 原油蒸馏 · 手写 50 分</span>
-      <span class="w2" style="flex:16">第2章 12 题</span>
-      <span class="w3" style="flex:14">第3章 10 题</span>
-      <span class="w4" style="flex:8">第4章 2 题</span>
-      <span class="w6" style="flex:12">第6章 4 题</span>
+      <span class="w5" style="flex:50"><em class="w-full">第5章 原油蒸馏 · 手写 50 分</em><em class="w-sm">第5章 50分</em></span>
+      <span class="w2" style="flex:16"><em class="w-full">第2章 11 题</em><em class="w-sm">2·11</em></span>
+      <span class="w3" style="flex:14"><em class="w-full">第3章 9 题</em><em class="w-sm">3·9</em></span>
+      <span class="w4" style="flex:8"><em class="w-full">第4章 2 题</em><em class="w-sm">4</em></span>
+      <span class="w6" style="flex:12"><em class="w-full">第6章 5 题</em><em class="w-sm">6·5</em></span>
     </div>
     <div class="wlegend">
-      <span><i style="background:#0f6b74"></i>第5章 50 分（手写标注）</span>
-      <span><i style="background:#3f7f8f"></i>第2章 12 题</span>
-      <span><i style="background:#a8651a"></i>第3章 10 题</span>
+      <span><i style="background:#0f6b74"></i>第5章 50 分（手写标注 · 11 题）</span>
+      <span><i style="background:#3f7f8f"></i>第2章 11 题</span>
+      <span><i style="background:#a8651a"></i>第3章 9 题</span>
       <span><i style="background:#7a6a3a"></i>第4章 2 题</span>
-      <span><i style="background:#61479b"></i>第6章 4 题（课件无）</span>
+      <span><i style="background:#61479b"></i>第6章 5 题（课件无）</span>
     </div>
     <p class="small muted mt8" style="margin-bottom:6px">第5章以外的 50 分没有手写依据，上图只按思考题题量示意，不代表真实分值；第6章课件未拍到，全部为教材补充。</p>
     <div class="tbl-wrap mt8">
@@ -4128,7 +4233,7 @@ ul .qb-line + .qb-line, .qbody li .qb-line + .qb-line { border-top: 0; margin-to
     <button class="btn ghost sm" id="drawerClose" aria-label="关闭抽屉">✕</button>
   </div>
   <div class="drawer-body">
-    <img id="drawerImg" alt="课件原图" src="">
+    <img id="drawerImg" alt="课件原图" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
     <div class="note mt12" id="drawerCap"></div>
   </div>
   <div class="drawer-foot">
@@ -10968,5 +11073,193 @@ window.PETRO_MODULES.ch6 = function (api) {
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", boot); else boot();
 })();
 </script>
+
+<div id="varPopover" role="dialog" aria-label="符号物理意义"></div>
+<nav class="mob-bnav" id="mobBnav" aria-label="手机底部快捷导航">
+  <a href="#home" data-mb="home"><span class="mi">🏠</span><span>总览</span></a>
+  <a href="#ch5" data-mb="ch5"><span class="mi">🏗️</span><span>蒸馏50分</span></a>
+  <a href="#qa" data-mb="qa"><span class="mi">📝</span><span>思考题</span></a>
+  <a href="#calc" data-mb="calc"><span class="mi">🧮</span><span>大题演算</span></a>
+  <button type="button" id="mbDrawerBtn"><span class="mi">📖</span><span>原图</span></button>
+</nav>
+<script id="v8-petro-enhancer">
+(function () {
+  var fb = document.getElementById('bootFallback');
+  if (fb) fb.style.display = 'none';
+
+  // 1) Four-subject switcher toggle
+  var sw = document.getElementById('suiteWrap');
+  var sb = document.getElementById('suiteBtn');
+  if (sw && sb) {
+    sb.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = sw.classList.toggle('open');
+      sb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) {
+      if (!sw.contains(e.target)) { sw.classList.remove('open'); sb.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+
+  // 2) Mobile bottom nav active sync + drawer trigger
+  var mbDraw = document.getElementById('mbDrawerBtn');
+  if (mbDraw) {
+    mbDraw.addEventListener('click', function () {
+      var db = document.getElementById('drawerBtn');
+      if (db) db.click();
+    });
+  }
+  function syncMobNav() {
+    var h = (location.hash || '#home').replace(/^#/, '');
+    var links = document.querySelectorAll('#mobBnav a[data-mb]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].classList.toggle('on', links[i].getAttribute('data-mb') === h);
+    }
+  }
+  window.addEventListener('hashchange', syncMobNav);
+  syncMobNav();
+
+  // 3) Petroleum Refining Symbol Dictionary (clean HTML sub/sup, zero raw underscores!)
+  var PETRO_VARS = {
+    'K':      { name: '特性因数 K (UOP 特性因数)', unit: '无量纲', tip: 'K = 1.216 T<sup>1/3</sup> / d<sub>15.6</sub><sup>15.6</sup>；&gt;12.1 石蜡基，11.5~12.1 中间基，10.5~11.5 环烷基。' },
+    'API°':   { name: 'API 重度', unit: '°API', tip: 'API° = 141.5 / d<sub>15.6</sub><sup>15.6</sup> − 131.5；数值越大说明油品越轻。' },
+    'BMCI':   { name: '关联指数 (局矿关联指数)', unit: '无量纲', tip: 'BMCI = 48640/T + 473.7d − 456.8；越大表示芳烃越多、馏分越重。' },
+    'VI':     { name: '黏度指数', unit: '无量纲', tip: 'VI = (L−U)/(L−H)×100；越大说明黏温特性越好（石蜡基最好）。' },
+    'RON':    { name: '研究法辛烷值', unit: '无量纲', tip: '表征车用汽油低速温和工况抗爆性，车用汽油牌号（92/95/98）按 RON 划分。' },
+    'CN':     { name: '十六烷值', unit: '无量纲', tip: '表征柴油自燃发火性（国Ⅵ ≥51）；正构烷烃最高，芳烃最低。' },
+    'TBP':    { name: '实沸点蒸馏曲线', unit: '℃', tip: '理论板数多、分离精度最高；同汽化率液相温度 TBP &gt; ASTM &gt; EFV。' },
+    'ASTM':   { name: '恩氏蒸馏曲线', unit: '℃', tip: '工业最常用常规测定（100 mL 单级蒸馏）；需先校正热裂化再换算 EFV。' },
+    'EFV':    { name: '平衡汽化曲线', unit: '℃', tip: '一次闪蒸平衡过程（模拟原油入塔汽化段），斜率最平缓。' },
+    'L0':     { name: '塔顶冷回流量 (L<sub>0</sub>)', unit: 'kg/h', tip: 'L<sub>0</sub> = Q / (h<sup>V</sup><sub>L0,t1</sub> − h<sup>L</sup><sub>L0,t0</sub>)，由全塔热平衡取走剩余热量 Q 决定。' },
+    'L1':     { name: '塔顶第一块板回流液量 (L<sub>1</sub>)', unit: 'kg/h', tip: '冷回流在顶板被加热至泡点并冷凝部分油气，故塔内 L<sub>1</sub> &gt; L<sub>0</sub>，最大负荷在 1–2 板间。' },
+    'V1':     { name: '塔顶第一块板上升油气量 (V<sub>1</sub>)', unit: 'kg/h', tip: 'V<sub>1</sub> = L<sub>0</sub> + D + S（冷回流 + 塔顶汽油产品 + 水蒸气）。' },
+    'V2':     { name: '第二块板上升油气量 (V<sub>2</sub>)', unit: 'kg/h', tip: '过顶板后 V<sub>2</sub> &gt; V<sub>1</sub>，1–2 板间气液负荷均达全塔极大值。' },
+    'Q入':    { name: '输入全塔总热量 (Q<sub>入</sub>)', unit: 'kJ/h', tip: 'Q<sub>入</sub> = F·e·h<sup>V</sup> + F(1−e)·h<sup>L</sup> + S·h<sup>V</sup><sub>S</sub>（进料汽液相 + 汽提蒸汽带入）。' },
+    'Q出':    { name: '产品与蒸汽带出总热量 (Q<sub>出</sub>)', unit: 'kJ/h', tip: '各产品（顶/侧线/渣油）与水蒸气离开塔时带走的热量总和。' },
+    'Q':      { name: '塔顶回流取走的热量（剩余热）', unit: 'kJ/h', tip: '由全塔热平衡 Q = Q<sub>入</sub> − Q<sub>出</sub> 得出，用于反求冷回流量 L<sub>0</sub> 或循环回流量。' },
+    'F':      { name: '进料原油总质量流量', unit: 'kg/h', tip: '常压塔总进料量，汽化分率为 e，气相 F·e，液相 F(1−e)。' },
+    'D':      { name: '塔顶馏出油品质量流量', unit: 'kg/h', tip: '常压塔顶直馏汽油产品量。' },
+    'S':      { name: '水蒸气（汽提蒸汽）用量', unit: 'kg/h', tip: '降低油气分压、降低汽化温度、防止高温热裂化结焦。' },
+    'e':      { name: '进料汽化率（含过汽化率）', unit: '无量纲', tip: '常压炉出口至塔汽化段的质量汽化分率，一般比总拔出率高 2%~4%（过汽化率）。' },
+    't体':    { name: '体积平均沸点 (t<sub>体</sub>)', unit: '℃', tip: 't<sub>体</sub> = Σφ<sub>i</sub> t<sub>i</sub>，恩氏五点 (t<sub>10</sub>+t<sub>30</sub>+t<sub>50</sub>+t<sub>70</sub>+t<sub>90</sub>)/5。' },
+    't立':    { name: '立方平均沸点 (t<sub>立</sub>)', unit: '℃', tip: '必须先转为开尔文 K 计算：[Σφ<sub>i</sub> (t<sub>i</sub>+273.15)<sup>1/3</sup>]<sup>3</sup> − 273.15；主用于求 K 与黏度。' },
+    't中':    { name: '中平均沸点 (t<sub>中</sub>)', unit: '℃', tip: 't<sub>中</sub> = (t<sub>实</sub> + t<sub>立</sub>)/2；主用于关联分子量、氢含量及临界压力。' },
+    't实':    { name: '实分子平均沸点 (t<sub>实</sub>)', unit: '℃', tip: 't<sub>实</sub> = Σx<sub>i</sub> t<sub>i</sub>（摩尔分数加权），五种平均沸点中数值最小。' },
+    't重':    { name: '质量平均沸点 (t<sub>重</sub>)', unit: '℃', tip: 't<sub>重</sub> = Σw<sub>i</sub> t<sub>i</sub>（质量分数加权），五种平均沸点中数值最大。' },
+    'ρ混':    { name: '混合油品密度 (ρ<sub>混</sub>)', unit: 'g/cm³', tip: '体积混合按体积加权；质量混合按比容加和 ρ<sub>混</sub> = 1 / Σ(w<sub>i</sub>/ρ<sub>i</sub>)，计算前必先统一温度！' },
+    'KH':     { name: '渣油特征化参数 (K<sub>H</sub>)', unit: '无量纲', tip: 'K<sub>H</sub> = 10(H/C)/(M<sup>0.1236</sup>·d)，越小越易缩合生焦（P50）。' },
+    'H/C':    { name: '氢碳原子比', unit: '无量纲', tip: '大庆 1.90（石蜡基，烷烃多）；孤岛 1.62（环烷基，芳烃胶质多、易生焦）。' },
+    'RVP':    { name: '雷德饱和蒸气压 (38℃)', unit: 'kPa', tip: '气液比 4:1 下测得，控制汽油冷启动与防气阻、减少蒸发损耗。' }
+  };
+
+  function mkFrac(num, den) {
+    return '<span class="frac"><span class="num">' + num + '</span><span class="den">' + den + '</span></span>';
+  }
+
+  function enhanceFormulaEl(el) {
+    if (!el || el.getAttribute('data-v8-fmt') === '1') return;
+    var h = el.innerHTML;
+    // Upgrade known petro explicit formulas to clean stacked horizontal fractions
+    h = h.replace(/\(\s*t<sub>实<\/sub>\s*[＋+]\s*t<sub>立<\/sub>\s*\)\s*\/\s*2/g, mkFrac('t<sub>实</sub> + t<sub>立</sub>', '2'));
+    h = h.replace(/\(\s*t<sub>10<\/sub>\s*\+\s*t<sub>30<\/sub>\s*\+\s*t<sub>50<\/sub>\s*\+\s*t<sub>70<\/sub>\s*\+\s*t<sub>90<\/sub>\s*\)\s*\/\s*5/g, mkFrac('t<sub>10</sub> + t<sub>30</sub> + t<sub>50</sub> + t<sub>70</sub> + t<sub>90</sub>', '5'));
+    h = h.replace(/\(\s*t<sub>90<\/sub>\s*[−-]\s*t<sub>10<\/sub>\s*\)\s*\/\s*80/g, mkFrac('t<sub>90</sub> − t<sub>10</sub>', '80'));
+    h = h.replace(/141\.5\s*\/\s*(d(?:<sub>[^<]+<\/sub>)?(?:<sup>[^<]+<\/sup>)?)/g, mkFrac('141.5', '$1'));
+    h = h.replace(/1\.216\s*T<sup>1\/3<\/sup>\s*\/\s*(d(?:<sub>[^<]+<\/sub>)?(?:<sup>[^<]+<\/sup>)?)/g, mkFrac('1.216 T<sup>1/3</sup>', '$1'));
+    h = h.replace(/48640\s*\/\s*T\b/g, mkFrac('48640', 'T'));
+    h = h.replace(/\(L\s*[−-]\s*U\)\s*\/\s*\(L\s*[−-]\s*H\)/g, mkFrac('L − U', 'L − H'));
+    h = h.replace(/ν<sub>50<\/sub>\s*\/\s*ν<sub>100<\/sub>/g, mkFrac('ν<sub>50</sub>', 'ν<sub>100</sub>'));
+    h = h.replace(/ν\s*[＝=]\s*μ\s*\/\s*ρ/g, 'ν = ' + mkFrac('μ', 'ρ'));
+    h = h.replace(/1\s*\/\s*Σ\(w<sub>i<\/sub>\s*\/\s*ρ<sub>i<\/sub>\)/g, mkFrac('1', 'Σ(w<sub>i</sub> / ρ<sub>i</sub>)'));
+    h = h.replace(/ΣW<sub>i<\/sub>\s*\/\s*Σ\(W<sub>i<\/sub>\s*\/\s*ρ<sub>i<\/sub>\)/g, mkFrac('ΣW<sub>i</sub>', 'Σ(W<sub>i</sub> / ρ<sub>i</sub>)'));
+    h = h.replace(/Q\s*\/\s*\((h<sup>V<\/sup>[^)]+)\)/g, mkFrac('Q', '$1'));
+    h = h.replace(/10\(H\/C\)\s*\/\s*\(M<sup>0\.1236<\/sup>d\)/g, mkFrac('10(H/C)', 'M<sup>0.1236</sup>·d'));
+
+    // Annotate clickable symbols inside .fml blocks (zero lookbehind, 100% Safari/ES2018-safe!)
+    if (el.classList.contains('fml')) {
+      var patterns = [
+        ['Q<sub>入</sub>', 'Q入'], ['Q<sub>出</sub>', 'Q出'],
+        ['L<sub>0</sub>', 'L0'], ['L<sub>1</sub>', 'L1'], ['V<sub>1</sub>', 'V1'], ['V<sub>2</sub>', 'V2'],
+        ['t<sub>体</sub>', 't体'], ['t<sub>立</sub>', 't立'], ['t<sub>中</sub>', 't中'], ['t<sub>实</sub>', 't实'], ['t<sub>重</sub>', 't重'],
+        ['ρ<sub>混</sub>', 'ρ混'], ['K<sub>H</sub>', 'KH'], ['API°', 'API°'], ['BMCI', 'BMCI'],
+        ['EFV', 'EFV'], ['ASTM', 'ASTM'], ['TBP', 'TBP'], ['RVP', 'RVP'], ['RON', 'RON']
+      ];
+      for (var i = 0; i < patterns.length; i++) {
+        var pat = patterns[i][0], key = patterns[i][1];
+        if (h.indexOf(pat) !== -1 && h.indexOf('data-pvar="' + key + '"') === -1) {
+          h = h.split(pat).join('<span class="var-tok" data-pvar="' + key + '" tabindex="0">' + pat + '</span>');
+        }
+      }
+      var parts = h.split(/(<[^>]+>)/g);
+      var inTok = 0;
+      for (var j = 0; j < parts.length; j++) {
+        if (j % 2 === 1) {
+          if (/^<span[^>]*var-tok/.test(parts[j])) inTok++;
+          else if (parts[j] === '</span>' && inTok > 0) inTok--;
+          continue;
+        }
+        if (inTok > 0 || !parts[j]) continue;
+        parts[j] = parts[j].replace(/(^|[^A-Za-z0-9_])(Q|K|VI|CN|H\/C)(?![A-Za-z0-9_])/g, function (all, pre, m) {
+          return PETRO_VARS[m] ? pre + '<span class="var-tok" data-pvar="' + m + '" tabindex="0">' + m + '</span>' : all;
+        });
+      }
+      h = parts.join('');
+    }
+
+    if (h !== el.innerHTML) el.innerHTML = h;
+    el.setAttribute('data-v8-fmt', '1');
+  }
+
+  function scanEnhance() {
+    var els = document.querySelectorAll('.fml, .qbody, .calc-out, .step-box, .calc-steps');
+    for (var i = 0; i < els.length; i++) enhanceFormulaEl(els[i]);
+  }
+  scanEnhance();
+  var mo = new MutationObserver(function () { scanEnhance(); });
+  mo.observe(document.body, { childList: true, subtree: true });
+
+  // Popover interaction (auto-close on route change / scroll / Esc)
+  var pop = document.getElementById('varPopover');
+  var curTok = null;
+  function closePop() {
+    if (pop) pop.classList.remove('open');
+    if (curTok) { curTok.classList.remove('active'); curTok = null; }
+  }
+  window.addEventListener('hashchange', closePop);
+  window.addEventListener('resize', closePop);
+  var lastScrollY = 0;
+  window.addEventListener('scroll', function () {
+    if (!curTok) { lastScrollY = window.scrollY; return; }
+    if (Math.abs(window.scrollY - lastScrollY) > 45) closePop();
+  }, { passive: true });
+  document.addEventListener('click', function (e) {
+    var tok = e.target.closest ? e.target.closest('.var-tok[data-pvar]') : null;
+    if (tok) {
+      e.preventDefault(); e.stopPropagation();
+      if (curTok === tok) { closePop(); return; }
+      if (curTok) curTok.classList.remove('active');
+      curTok = tok;
+      tok.classList.add('active');
+      var key = tok.getAttribute('data-pvar');
+      var info = PETRO_VARS[key];
+      if (!info || !pop) return;
+      pop.innerHTML = '<div class="vp-head"><span class="vp-sym">' + tok.innerHTML + '</span><span class="vp-unit">' + info.unit + '</span><button type="button" class="vp-close" id="vpCloseBtn" aria-label="关闭">×</button></div>'
+        + '<div class="vp-name">' + info.name + '</div>'
+        + '<div class="vp-tip">' + info.tip + '</div>';
+      pop.classList.add('open');
+      var r = tok.getBoundingClientRect();
+      var pw = pop.offsetWidth || 300, ph = pop.offsetHeight || 120;
+      var left = Math.max(12, Math.min(window.innerWidth - pw - 12, r.left + r.width / 2 - pw / 2));
+      var top = (r.bottom + 8 + ph < window.innerHeight - 12) ? (r.bottom + 8) : Math.max(12, r.top - ph - 8);
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+      return;
+    }
+    if (e.target.closest && e.target.closest('#vpCloseBtn')) { closePop(); return; }
+    if (curTok && (!e.target.closest || !e.target.closest('#varPopover'))) closePop();
+  });
+  window.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
+})();
+</script>
+
 </body>
 </html>
