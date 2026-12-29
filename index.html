@@ -2055,6 +2055,22 @@ html[data-theme="dark"] .fl-slot-btn.is-filled{color:var(--brand)}
 }
 
 </style>
+<style>
+/* One-step-per-line clean layout for petro QA & quiz explanations */
+.qbody p { font-size: 14px; line-height: 1.78; margin: 8px 0; }
+.qbody li { font-size: 14px; line-height: 1.75; margin: 6px 0; }
+.qbody p.fml { font-size: 14.5px; line-height: 1.8; }
+.qb-line { display: block; line-height: 1.74; overflow-wrap: break-word; }
+.qb-line + .qb-line { margin-top: 6px; padding-top: 7px; border-top: 1px dashed var(--line2); }
+ul .qb-line + .qb-line, .qbody li .qb-line + .qb-line { border-top: 0; margin-top: 4px; padding-top: 0; }
+.qz-fb li { line-height: 1.72; }
+.qb-nw { white-space: nowrap; }
+.tbl-wrap { overflow-x: auto; max-width: 100%; }
+@media (max-width: 640px) {
+  .qbody { padding: 0 13px 13px 13px; }
+  .qbody p, .qbody li { font-size: 14.5px; line-height: 1.78; }
+}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -10260,6 +10276,82 @@ window.PETRO_MODULES.ch6 = function (api) {
     (q.pgs || []).forEach(function (p) { s += "<button class='pg' data-pg='" + p + "'>P" + p + "</button>"; });
     return s;
   }
+
+  function qbNowrap(html) {
+    return String(html || '').split(/(<\/?[a-zA-Z][^>]*>)/g).map(function (part, idx) {
+      if (idx % 2 === 1 || !part) return part;
+      return part.replace(/[+\u2212\-\u00B1]?\d+(?:\.\d+)?(?:\uFF5E\d+(?:\.\d+)?)?\s*(?:\u2103|\u00B0C|kPa|MPa|kW)/g, function (m) {
+        if (m.length > 24) return m;
+        return '<span class="qb-nw">' + m + '</span>';
+      });
+    }).join('');
+  }
+  function qbSplitSegments(raw) {
+    var tokens = String(raw || '').split(/(<\/?[a-zA-Z][^>]*>)/g);
+    var stack = [], segs = [], cur = '';
+    function flush() {
+      var t = cur.trim();
+      if (!t) { cur = ''; return; }
+      // Skip segments that are only whitespace entities or empty tags
+      var probe = t.replace(/<[^>]+>/g, '').replace(/\s+/g, '');
+      if (probe) segs.push(t.replace(/[\uFF1B]+$/, ''));
+      cur = '';
+    }
+    for (var i = 0; i < tokens.length; i++) {
+      var tk = tokens[i];
+      if (!tk) continue;
+      if (/^<\/?[a-zA-Z]/.test(tk)) {
+        var mN = tk.match(/^<\/?([a-zA-Z0-9]+)/);
+        var nm = mN ? mN[1].toLowerCase() : '';
+        if (nm === 'br') { flush(); continue; }
+        cur += tk;
+        var isClose = /^<\//.test(tk);
+        var selfClose = /\/>$/.test(tk) || nm === 'img' || nm === 'hr';
+        if (isClose) { var p = stack.lastIndexOf(nm); if (p >= 0) stack.splice(p); }
+        else if (!selfClose && nm) stack.push(nm);
+        continue;
+      }
+      for (var k = 0; k < tk.length; k++) {
+        var ch = tk[k];
+        if (ch === '\uFF1B' && stack.length === 0) { flush(); }
+        else cur += ch;
+      }
+    }
+    flush();
+    return segs.map(qbNowrap);
+  }
+  function formatQaBodyHtml(html) {
+    var box = document.createElement('div');
+    box.innerHTML = html || '';
+    var els = Array.prototype.slice.call(box.querySelectorAll('p, li'));
+    els.forEach(function (el) {
+      if (el.closest('table') || el.closest('.tbl-wrap')) return;
+      var segs = qbSplitSegments(el.innerHTML);
+      if (segs.length < 2) {
+        if (segs.length === 1) el.innerHTML = segs[0];
+        return;
+      }
+      if (el.tagName.toLowerCase() === 'li') {
+        var parent = el.parentNode;
+        segs.forEach(function (sg) {
+          var clone = el.cloneNode(false);
+          clone.innerHTML = sg;
+          parent.insertBefore(clone, el);
+        });
+        parent.removeChild(el);
+      } else {
+        el.innerHTML = segs.map(function (sg) { return '<span class="qb-line">' + sg + '</span>'; }).join('');
+      }
+    });
+    return box.innerHTML;
+  }
+  function plainLinesHtml(escapedText) {
+    var t = String(escapedText || '');
+    var parts = t.split(/\uFF1B|\u3002/).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (parts.length <= 1) return qbNowrap(t);
+    return parts.map(function (s) { return '<span class="qb-line">' + qbNowrap(s) + '</span>'; }).join('');
+  }
+
   function renderQA() {
     var list = D.qa;
     var hwN = list.filter(function (q) { return q.tags.indexOf("hw") >= 0; }).length;
@@ -10282,7 +10374,7 @@ window.PETRO_MODULES.ch6 = function (api) {
         "<div class='qhead' data-qhead='1'><span class='qn'>Q" + q.ch + "-" + q.no + "</span><div style='flex:1'>" +
         "<div class='qt'>" + esc(q.q) + "</div><div class='tags'>" + tagHtml(q) + "</div>" +
         (qaRelRowHtml(q) ? "<div class='relrow'>" + qaRelRowHtml(q) + "</div>" : "") + "</div><span class='caret'>▾</span></div>" +
-        "<div class='qbody'><div class='ans-essence'><b>一句话本质（先背这句）：</b>" + esc(q.essence) + "</div>" + q.body + "</div></div>";
+        "<div class='qbody'><div class='ans-essence'><b>一句话本质（先背这句）：</b>" + esc(q.essence) + "</div>" + formatQaBodyHtml(q.body) + "</div></div>";
     });
     $("#qaList").innerHTML = out || "<div class='card'>没有符合条件的题目。</div>";
     $("#qaCount").textContent = "当前显示 " + shown + " / " + list.length + " 题";
@@ -10373,10 +10465,10 @@ window.PETRO_MODULES.ch6 = function (api) {
         q.keys.forEach(function (key, ki) {
           out += "<li style='margin:4px 0'><label style='cursor:pointer'><input type='checkbox' data-selfkey='" + ki + "'" + ((s.self && s.self[ki]) ? " checked" : "") + "> " + esc(key) + "</label></li>";
         });
-        out += "</ul><div class='small muted' style='margin-top:6px'>" + esc(q.exp || "") + " <a href='#qa' data-qach='" + q.ch + "'>去全解 →</a></div></div>";
+        out += "</ul><div class='small muted' style='margin-top:6px'>" + plainLinesHtml(esc(q.exp || "")) + " <a href='#qa' data-qach='" + q.ch + "'>去全解 →</a></div></div>";
       }
       if (q.type !== "short") {
-        out += "<div class='qz-fb" + (s.done ? " show " + (s.correct ? "ok" : "bad") : "") + "' data-fb='1'>" + (s.done ? (s.correct ? "✓ 正确。" : "✗ 再想想。") + esc(q.exp || "") : "") + "</div>";
+        out += "<div class='qz-fb" + (s.done ? " show " + (s.correct ? "ok" : "bad") : "") + "' data-fb='1'>" + (s.done ? (s.correct ? "✓ 正确。" : "✗ 再想想。") + plainLinesHtml(esc(q.exp || "")) : "") + "</div>";
       }
       out += "</div>";
     });
