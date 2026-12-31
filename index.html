@@ -2185,6 +2185,44 @@ ul .qb-line + .qb-line, .qbody li .qb-line + .qb-line { border-top: 0; margin-to
 .topic-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:800;background:var(--brand2,#0f6b74);color:#fff}
 </style>
 
+
+<style id="v10-petro-fold-style">
+.ch-sec-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 10px;padding:9px 14px;border-radius:10px;background:color-mix(in srgb,var(--brand2,#0f6b74) 10%,var(--card,#fff));border-left:4px solid var(--brand2,#0f6b74)}
+.ch-sec-hdr:first-child{margin-top:4px}
+.ch-sec-title{font-size:15px;font-weight:800;color:var(--ink,#1b2428);display:flex;align-items:center;gap:8px}
+.ch-sec-meta{font-size:12px;color:var(--muted,#6a7478);font-weight:600}
+.mother-group{margin-bottom:14px}
+.mother-group > .qz-card, .mother-group > .qitem{margin-bottom:0!important}
+.mother-group.has-dups > .qz-card, .mother-group.has-dups > .qitem{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-style:dashed}
+.dup-fold{border:1px solid var(--line,#d4cfc4);border-top:none;border-radius:0 0 12px 12px;background:color-mix(in srgb,var(--brand2,#0f6b74) 5%,var(--card2,#f3efe6));overflow:hidden}
+.dup-fold[open]{background:color-mix(in srgb,var(--brand2,#0f6b74) 7%,var(--card2,#f3efe6))}
+.dup-fold-sum{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 14px;font-size:12.5px;color:var(--ink,#1b2428);user-select:none;transition:background .14s}
+.dup-fold-sum::-webkit-details-marker{display:none}
+.dup-fold-sum:hover{background:color-mix(in srgb,var(--brand2,#0f6b74) 11%,transparent)}
+.dup-fold-left{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+.dup-fold-cnt{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:800;background:var(--brand2,#0f6b74);color:#fff}
+.dup-fold-title{font-weight:700;color:var(--ink,#1b2428)}
+.dup-fold-meta{font-size:11.5px;color:var(--muted,#6a7478)}
+.dup-fold-cta{font-size:12px;font-weight:700;color:var(--brand2,#0f6b74);white-space:nowrap}
+.dup-fold[open] > .dup-fold-sum .dup-fold-cta{font-size:0}
+.dup-fold[open] > .dup-fold-sum .dup-fold-cta::after{content:"收起 ▴";font-size:12px}
+.dup-fold:not([open]) > .dup-fold-sum .dup-fold-cta::after{content:" ▾"}
+.dup-fold-body{padding:10px 12px 12px 16px;border-top:1px dashed var(--line,#d4cfc4);border-left:3px solid var(--brand2,#0f6b74);margin:0 10px 10px;border-radius:0 0 8px 8px;background:var(--card,#fff)}
+.dup-fold-body .qz-card, .dup-fold-body .qitem{margin-bottom:10px;box-shadow:none}
+.dup-fold-body .qz-card:last-child, .dup-fold-body .qitem:last-child{margin-bottom:0}
+.prio-pill{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.35;margin-right:6px;vertical-align:middle}
+.prio-pill.p3{background:rgba(185,28,28,.12);color:#991b1b;border:1px solid rgba(185,28,28,.30)}
+.prio-pill.p2{background:rgba(168,101,26,.13);color:#8f5310;border:1px solid rgba(168,101,26,.30)}
+[data-theme="dark"] .prio-pill.p3{background:rgba(248,113,113,.16);color:#fca5a5;border-color:rgba(248,113,113,.35)}
+[data-theme="dark"] .prio-pill.p2{background:rgba(251,191,36,.16);color:#fcd34d;border-color:rgba(251,191,36,.35)}
+.fold-bar-tip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;margin-bottom:12px;border-radius:10px;font-size:12.5px;background:var(--card2,#f3efe6);border:1px solid var(--line,#d4cfc4);color:var(--ink2,#3f4b50)}
+.tbtn.on{background:var(--brand2,#0f6b74)!important;color:#fff!important;border-color:var(--brand2,#0f6b74)!important}
+@media (max-width:640px){
+  .dup-fold-body{padding:8px 8px 10px 10px;margin:0 6px 8px}
+  .ch-sec-hdr{padding:8px 10px}
+}
+</style>
+
 </head>
 <body>
 <header class="topbar">
@@ -3480,6 +3518,8 @@ ul .qb-line + .qb-line, .qbody li .qb-line + .qb-line { border-top: 0; margin-to
     <button data-ch="5">第5章 11</button>
     <button data-ch="6">第6章 5</button>
   </div>
+  <button class="tbtn on" id="qaFoldBtn">📦 已按母题折叠</button>
+  <button class="tbtn on" id="qaPrioBtn">🔥 重点已置顶</button>
   <button class="tbtn" id="qaHwOnly">只看手写重点</button>
   <button class="tbtn" id="qaHideSup" style="display:none">隐藏教材补充</button>
   <button class="btn ghost sm" id="qaToggleAll">全部展开</button>
@@ -4181,9 +4221,11 @@ ul .qb-line + .qb-line, .qbody li .qb-line + .qb-line { border-top: 0; margin-to
     <button data-f="short">简答题</button>
     <button data-f="wrong">错题本</button>
   </div>
-  <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:200px">
+  <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:200px;flex-wrap:wrap">
     <div class="qz-progress"><i id="qzBar"></i></div>
     <span class="small muted" id="qzScore">0 题已答</span>
+    <button class="tbtn on" id="qzFoldBtn">📦 已按母题折叠</button>
+    <button class="tbtn on" id="qzPrioBtn">🔥 重点已置顶</button>
     <button class="btn ghost sm" id="qzReset">清空记录</button>
   </div>
 </div>
@@ -9984,6 +10026,8 @@ window.PETRO_MODULES.ch6 = function (api) {
     if (!booted.qa) { booted.qa = true; initQA(); }
     qaState.ch = String(q.ch); qaState.hwOnly = false; qaState.hideSup = false; qaState.allOpen = false; qaState.open = {};
     qaState.open[qid] = true;
+    var _qg = PETRO_QA_GROUPS[qid];
+    if (_qg) PETRO_QA_OPEN_FOLDS[_qg.gid] = true;
     renderQA();
     requestAnimationFrame(function () {
       var el = doc.querySelector("#qaList .qitem[data-qid='" + qid + "']");
@@ -10459,7 +10503,106 @@ window.PETRO_MODULES.ch6 = function (api) {
   /* =======================================================
      思考题全解
   ======================================================= */
-  var qaState = { ch: "all", hwOnly: false, hideSup: false, open: {}, allOpen: false };
+  var qaState = { ch: "all", hwOnly: false, hideSup: false, open: {}, allOpen: false, fold: true, prioSort: true };
+  var PETRO_QA_GROUPS = {"c2q5":{"gid":"qa_2_visc","title":"油品黏度、黏温特性与化学组成关系"},"c2q4":{"gid":"qa_2_visc","title":"油品黏度、黏温特性与化学组成关系"},"c2q6":{"gid":"qa_2_flash","title":"闪点、燃点与自燃点定义及安全意义"},"c2q7":{"gid":"qa_2_flash","title":"闪点、燃点与自燃点定义及安全意义"},"c2q8":{"gid":"qa_2_cold","title":"低温失流机理（黏温/构造凝固）与凝点/冷滤点"},"c2q9":{"gid":"qa_2_cold","title":"低温失流机理（黏温/构造凝固）与凝点/冷滤点"},"c3q6":{"gid":"qa_3_eng","title":"汽/柴油机工作原理对比、爆震机理与理想组分（3 题高度同源）"},"c3q1":{"gid":"qa_3_eng","title":"汽/柴油机工作原理对比、爆震机理与理想组分（3 题高度同源）"},"c3q2":{"gid":"qa_3_eng","title":"汽/柴油机工作原理对比、爆震机理与理想组分（3 题高度同源）"},"c3q4":{"gid":"qa_3_oncn","title":"汽油辛烷值（RON）与柴油十六烷值（CN）化学组成规律"},"c3q5":{"gid":"qa_3_oncn","title":"汽油辛烷值（RON）与柴油十六烷值（CN）化学组成规律"},"c3q8":{"gid":"qa_3_env","title":"车用汽油环保指标限制（硫含量、芳烃、烯烃与苯）"},"c3q9":{"gid":"qa_3_env","title":"车用汽油环保指标限制（硫含量、芳烃、烯烃与苯）"},"c6q1":{"gid":"qa_6_crack","title":"烃类热裂化两类反应、自由基机理与烷烃裂化规律"},"c6q2":{"gid":"qa_6_crack","title":"烃类热裂化两类反应、自由基机理与烷烃裂化规律"},"c6q5":{"gid":"qa_6_crack","title":"烃类热裂化两类反应、自由基机理与烷烃裂化规律"},"c6q3":{"gid":"qa_6_coke","title":"延迟焦化产品特点与焦化分馏塔特点"},"c6q4":{"gid":"qa_6_coke","title":"延迟焦化产品特点与焦化分馏塔特点"}};
+  var PETRO_QA_PRIO = {"c2q10":95,"c2q11":92,"c2q5":88,"c2q4":84,"c2q1":80,"c2q2":70,"c2q3":68,"c2q6":64,"c2q9":62,"c2q8":58,"c2q7":54,"c3q6":96,"c3q3":92,"c3q7":88,"c3q2":85,"c3q1":82,"c3q4":74,"c3q5":72,"c3q8":60,"c3q9":58,"c4q1":95,"c4q2":72,"c5q9":100,"c5q10":98,"c5q5":95,"c5q4":93,"c5q6":90,"c5q2":88,"c5q8":86,"c5q7":78,"c5q3":70,"c5q1":66,"c5q11":55,"c6q1":90,"c6q2":82,"c6q3":78,"c6q4":74,"c6q5":68};
+  var PETRO_QZ_GROUPS = {"s01":{"gid":"qz_2_visc","title":"黏度与黏温特性（VI 基准油 H/L 油）","gorder":0,"qpos":0},"z04":{"gid":"qz_2_visc","title":"黏度与黏温特性（VI 基准油 H/L 油）","gorder":0,"qpos":1},"z03":{"gid":"qz_2_visc","title":"黏度与黏温特性（VI 基准油 H/L 油）","gorder":0,"qpos":2},"z01":{"gid":"qz_2_elem","title":"石油元素组成（C 与 H 合计 95% 以上）","gorder":1,"qpos":0},"f01":{"gid":"qz_2_elem","title":"石油元素组成（C 与 H 合计 95% 以上）","gorder":1,"qpos":1},"f15":{"gid":"qz_2_bp","title":"恩氏蒸馏与体积平均沸点","gorder":2,"qpos":0},"z02":{"gid":"qz_2_dens","title":"馏分沸程与密度规律","gorder":3,"qpos":0},"z05":{"gid":"qz_2_fire","title":"燃点定义（持续燃烧 ≥ 5 s）","gorder":4,"qpos":0},"s02":{"gid":"qz_3_dist","title":"车用汽油馏程指标（10%/50%/90%/终馏点 · 4 题同考）","gorder":5,"qpos":0},"z10":{"gid":"qz_3_dist","title":"车用汽油馏程指标（10%/50%/90%/终馏点 · 4 题同考）","gorder":5,"qpos":1},"f03":{"gid":"qz_3_dist","title":"车用汽油馏程指标（10%/50%/90%/终馏点 · 4 题同考）","gorder":5,"qpos":2},"f04":{"gid":"qz_3_dist","title":"车用汽油馏程指标（10%/50%/90%/终馏点 · 4 题同考）","gorder":5,"qpos":3},"s03":{"gid":"qz_3_knock","title":"汽/柴油机爆震原因与压缩终了温压（3 题同考）","gorder":6,"qpos":0},"z25":{"gid":"qz_3_knock","title":"汽/柴油机爆震原因与压缩终了温压（3 题同考）","gorder":6,"qpos":1},"z09":{"gid":"qz_3_knock","title":"汽/柴油机爆震原因与压缩终了温压（3 题同考）","gorder":6,"qpos":2},"z06":{"gid":"qz_3_grade","title":"汽柴油商品牌号划分（RON / 凝点 · 3 题重复）","gorder":7,"qpos":0},"z07":{"gid":"qz_3_grade","title":"汽柴油商品牌号划分（RON / 凝点 · 3 题重复）","gorder":7,"qpos":1},"f07":{"gid":"qz_3_grade","title":"汽柴油商品牌号划分（RON / 凝点 · 3 题重复）","gorder":7,"qpos":2},"z08":{"gid":"qz_3_cetane","title":"柴油十六烷值与 90%/95% 馏出温度（4 题同考）","gorder":8,"qpos":0},"f06":{"gid":"qz_3_cetane","title":"柴油十六烷值与 90%/95% 馏出温度（4 题同考）","gorder":8,"qpos":1},"z11":{"gid":"qz_3_cetane","title":"柴油十六烷值与 90%/95% 馏出温度（4 题同考）","gorder":8,"qpos":2},"f05":{"gid":"qz_3_cetane","title":"柴油十六烷值与 90%/95% 馏出温度（4 题同考）","gorder":8,"qpos":3},"z12":{"gid":"qz_4_k","title":"原油特性因数 K 与关键馏分分类法（4 题同考分类表）","gorder":9,"qpos":0},"f02":{"gid":"qz_4_k","title":"原油特性因数 K 与关键馏分分类法（4 题同考分类表）","gorder":9,"qpos":1},"f08":{"gid":"qz_4_k","title":"原油特性因数 K 与关键馏分分类法（4 题同考分类表）","gorder":9,"qpos":2},"f13":{"gid":"qz_4_k","title":"原油特性因数 K 与关键馏分分类法（4 题同考分类表）","gorder":9,"qpos":3},"z13":{"gid":"qz_4_s","title":"原油按含硫量分类（0.5% / 2.0% 界限 · 2 题同考）","gorder":10,"qpos":0},"f14":{"gid":"qz_4_s","title":"原油按含硫量分类（0.5% / 2.0% 界限 · 2 题同考）","gorder":10,"qpos":1},"s09":{"gid":"qz_5_heat","title":"常压塔全塔热平衡与回流量计算式","gorder":11,"qpos":0},"s08":{"gid":"qz_5_flow","title":"燃料型常减压原则流程图设备与物流","gorder":12,"qpos":0},"s04":{"gid":"qz_5_atm","title":"常压塔汽液负荷分布与塔底温差（7~10℃ 重复 · 5 题同考）","gorder":13,"qpos":0},"z14":{"gid":"qz_5_atm","title":"常压塔汽液负荷分布与塔底温差（7~10℃ 重复 · 5 题同考）","gorder":13,"qpos":1},"z15":{"gid":"qz_5_atm","title":"常压塔汽液负荷分布与塔底温差（7~10℃ 重复 · 5 题同考）","gorder":13,"qpos":2},"z17":{"gid":"qz_5_atm","title":"常压塔汽液负荷分布与塔底温差（7~10℃ 重复 · 5 题同考）","gorder":13,"qpos":3},"f09":{"gid":"qz_5_atm","title":"常压塔汽液负荷分布与塔底温差（7~10℃ 重复 · 5 题同考）","gorder":13,"qpos":4},"s07":{"gid":"qz_5_vac","title":"减压塔工艺特征、高底座 10m（重复）、缩径与线速（4 题同考）","gorder":14,"qpos":0},"z20":{"gid":"qz_5_vac","title":"减压塔工艺特征、高底座 10m（重复）、缩径与线速（4 题同考）","gorder":14,"qpos":1},"f10":{"gid":"qz_5_vac","title":"减压塔工艺特征、高底座 10m（重复）、缩径与线速（4 题同考）","gorder":14,"qpos":2},"f12":{"gid":"qz_5_vac","title":"减压塔工艺特征、高底座 10m（重复）、缩径与线速（4 题同考）","gorder":14,"qpos":3},"s06":{"gid":"qz_5_reflux","title":"中段循环回流优缺点（2 题同考）","gorder":15,"qpos":0},"z18":{"gid":"qz_5_reflux","title":"中段循环回流优缺点（2 题同考）","gorder":15,"qpos":1},"s05":{"gid":"qz_5_desalt","title":"原油电脱盐温度 105~140℃ 与水汽化潜热危害（2 题同考）","gorder":16,"qpos":0},"f11":{"gid":"qz_5_desalt","title":"原油电脱盐温度 105~140℃ 与水汽化潜热危害（2 题同考）","gorder":16,"qpos":1},"z19":{"gid":"qz_5_corr","title":"低温腐蚀与“一脱三注”防腐","gorder":17,"qpos":0},"z16":{"gid":"qz_5_steam","title":"常压塔底过热水蒸气汽提与初馏塔作用（2 题）","gorder":18,"qpos":0},"z21":{"gid":"qz_5_steam","title":"常压塔底过热水蒸气汽提与初馏塔作用（2 题）","gorder":18,"qpos":1},"z24":{"gid":"qz_5_efv","title":"三种蒸馏（EFV/ASTM/TBP）汽化率排序与换算校正（2 题同考）","gorder":19,"qpos":0},"f16":{"gid":"qz_5_efv","title":"三种蒸馏（EFV/ASTM/TBP）汽化率排序与换算校正（2 题同考）","gorder":19,"qpos":1},"s10":{"gid":"qz_6_crack","title":"热加工两类反应与各类烃热稳定性顺序（2 题同考）","gorder":20,"qpos":0},"z22":{"gid":"qz_6_crack","title":"热加工两类反应与各类烃热稳定性顺序（2 题同考）","gorder":20,"qpos":1},"z23":{"gid":"qz_6_coke","title":"延迟焦化连续排出的固体产品（石油焦）","gorder":21,"qpos":0}};
+  var PETRO_QA_OPEN_FOLDS = {};
+  var PETRO_QZ_OPEN_FOLDS = {};
+  var PETRO_CH_TITLES = { 2: "第2章 · 石油及馏分组成与性质", 3: "第3章 · 石油产品使用要求", 4: "第4章 · 原油分类与评价", 5: "第5章 · 原油蒸馏（核心 50 分）", 6: "第6章 · 热加工过程" };
+  var qzFoldOn = true;
+  var qzPrioOn = true;
+  function petroQaScore(q) {
+    return PETRO_QA_PRIO[q.id] || (q.tags.indexOf("calc") >= 0 ? 95 : (q.tags.indexOf("hw") >= 0 ? 82 : 60));
+  }
+  function petroQaBadge(q) {
+    var sc = petroQaScore(q);
+    if (sc >= 85) return "<span class='prio-pill p3'>🔥 本章必考</span>";
+    if (sc >= 70) return "<span class='prio-pill p2'>⭐ 重点</span>";
+    return "";
+  }
+  function petroQzScore(q) {
+    var base = (q.ref && PETRO_QA_PRIO[q.ref]) ? PETRO_QA_PRIO[q.ref] : 65;
+    var bonus = q.type === "short" ? 18 : (q.type === "mc" ? 8 : 4);
+    var gm = PETRO_QZ_GROUPS[q.id];
+    var posBonus = gm ? Math.max(0, 6 - gm.qpos) : 0;
+    return base + bonus + posBonus;
+  }
+  function petroQzBadge(q) {
+    var sc = petroQzScore(q);
+    if (sc >= 95) return "<span class='prio-pill p3'>🔥 本章必考</span>";
+    if (sc >= 80) return "<span class='prio-pill p2'>⭐ 高频重点</span>";
+    return "";
+  }
+  function petroQzTypeSummary(dups) {
+    var c = { mc: 0, fill: 0, short: 0 };
+    dups.forEach(function (q) { c[q.type] = (c[q.type] || 0) + 1; });
+    var parts = [];
+    if (c.short) parts.push("简答 " + c.short);
+    if (c.mc) parts.push("选择 " + c.mc);
+    if (c.fill) parts.push("填空 " + c.fill);
+    return parts.join(" · ");
+  }
+  function renderQaItemHtml(q) {
+    var open = qaState.allOpen || !!qaState.open[q.id];
+    return "<div class='qitem" + (open ? " open" : "") + "' data-qid='" + q.id + "'>" +
+      "<div class='qhead' data-qhead='1'><span class='qn'>Q" + q.ch + "-" + q.no + "</span><div style='flex:1'>" +
+      "<div class='qt'>" + petroQaBadge(q) + esc(q.q) + "</div><div class='tags'>" + tagHtml(q) + "</div>" +
+      (qaRelRowHtml(q) ? "<div class='relrow'>" + qaRelRowHtml(q) + "</div>" : "") + "</div><span class='caret'>▾</span></div>" +
+      "<div class='qbody'><div class='ans-essence'><b>一句话本质（先背这句）：</b>" + esc(q.essence) + "</div>" + formatQaBodyHtml(q.body) + "</div></div>";
+  }
+  function renderQzCardHtml(q, idx) {
+    var s = qzState[q.id] || {};
+    var k = q.type === "mc" ? "选择题" : (q.type === "fill" ? "填空题" : "简答题");
+    var out = "<div class='qz-card' data-qz='" + q.id + "' data-type='" + q.type + "'>" +
+      "<div class='qz-k'>" + petroQzBadge(q) + k + " · 第" + q.ch + "章 · #" + (idx + 1) + "</div>" +
+      "<div class='qz-q'>" + esc(q.q) + "</div>";
+    if (q.type === "mc") {
+      out += "<div class='opts'>";
+      q.opts.forEach(function (o, i) {
+        var cls = "opt";
+        if (s.done) {
+          if (i === q.ans) cls += " ok";
+          else if (s.picked === i) cls += " bad";
+        } else if (s.picked === i) cls += " sel";
+        out += "<div class='" + cls + "' data-opt='" + i + "'><span class='k'>" + "ABCD"[i] + "</span><span>" + esc(o) + "</span></div>";
+      });
+      out += "</div>";
+    } else if (q.type === "fill") {
+      var vcls = "blank" + (s.done ? (s.correct ? " ok" : " bad") : "");
+      out += "<div class='btnrow'><input class='" + vcls + "' data-blank='1' placeholder='填答案' value='" + esc(s.val || "") + "'><button class='btn sm' data-check='1'>检查</button></div>";
+    } else {
+      out += "<div class='btnrow'><button class='btn sm' data-show='1'>" + (s.shown ? "收起要点" : "看参考要点（自查）") + "</button></div>";
+      out += "<div class='qz-fb" + (s.shown ? " show" : "") + "' data-shortbox='1'><b>答题要点（逐条自查）：</b><ul style='margin:6px 0 0 18px'>";
+      q.keys.forEach(function (key, ki) {
+        out += "<li style='margin:4px 0'><label style='cursor:pointer'><input type='checkbox' data-selfkey='" + ki + "'" + ((s.self && s.self[ki]) ? " checked" : "") + "> " + esc(key) + "</label></li>";
+      });
+      out += "</ul><div class='small muted' style='margin-top:6px'>" + plainLinesHtml(esc(q.exp || "")) + " <a href='#qa' data-qach='" + q.ch + "'>去全解 →</a></div></div>";
+    }
+    if (q.type !== "short") {
+      out += "<div class='qz-fb" + (s.done ? " show " + (s.correct ? "ok" : "bad") : "") + "' data-fb='1'>" + (s.done ? (s.correct ? "✓ 正确。" : "✗ 再想想。") + plainLinesHtml(esc(q.exp || "")) : "") + "</div>";
+    }
+    var qm = QZ_META[q.id];
+    if (qm && (qm.qaId || (qm.fids && qm.fids.length))) {
+      out += "<div class='klink-bar'><span class='klink-lbl'>🔗 考点联动</span>";
+      if (qm.qaId) {
+        var qaObj = qById(qm.qaId);
+        if (qaObj) {
+          out += "<a class='klink-chip kl-q' href='#qa' data-qa='" + esc(qaObj.id) + "'>📝 思考题 Q" + qaObj.ch + "-" + qaObj.no + " · " + esc(qShort(qaObj).slice(0, 14)) + (qShort(qaObj).length > 14 ? "…" : "") + "</a>";
+        }
+      }
+      (qm.fids || []).slice(0, 3).forEach(function (fid) {
+        var f = (LINKS.features || {})[fid]; if (!f) return;
+        var cls = fid.indexOf("k") === 0 ? "kl-k" : "kl-lab";
+        var ico = fid.indexOf("k") === 0 ? "🚩 " : (fid.indexOf("calc") === 0 ? "🧮 " : "🔬 ");
+        out += "<a class='klink-chip " + cls + "' href='" + f.hash + "' data-jump='" + esc(fid) + "'>" + ico + esc(f.short) + "</a>";
+      });
+      out += "</div>";
+    }
+    out += "</div>";
+    return out;
+  }
+
   function tagHtml(q) {
     var s = "";
     if (q.tags.indexOf("hw") >= 0) s += "<span class='badge hw'>手写重点</span>";
@@ -10548,7 +10691,6 @@ window.PETRO_MODULES.ch6 = function (api) {
   function renderQA() {
     var list = D.qa;
     var hwN = list.filter(function (q) { return q.tags.indexOf("hw") >= 0; }).length;
-    var supN = list.filter(function (q) { return q.tags.indexOf("sup") >= 0; }).length;
     var calcN = list.filter(function (q) { return q.tags.indexOf("calc") >= 0; }).length;
     $("#qaStatHw").textContent = "手写重点 " + hwN + " 题";
     $("#qaStatSup").textContent = "已对齐 202512 版";
@@ -10556,21 +10698,88 @@ window.PETRO_MODULES.ch6 = function (api) {
     $$("#qaCh button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-ch") === qaState.ch); });
     $("#qaHwOnly").classList.toggle("on", qaState.hwOnly);
     $("#qaHideSup").classList.toggle("on", qaState.hideSup);
-    var out = "", shown = 0;
-    list.forEach(function (q) {
-      if (qaState.ch !== "all" && String(q.ch) !== qaState.ch) return;
-      if (qaState.hwOnly && q.tags.indexOf("hw") < 0) return;
-      if (qaState.hideSup && q.tags.indexOf("sup") >= 0) return;
-      shown++;
-      var open = qaState.allOpen || !!qaState.open[q.id];
-      out += "<div class='qitem" + (open ? " open" : "") + "' data-qid='" + q.id + "'>" +
-        "<div class='qhead' data-qhead='1'><span class='qn'>Q" + q.ch + "-" + q.no + "</span><div style='flex:1'>" +
-        "<div class='qt'>" + esc(q.q) + "</div><div class='tags'>" + tagHtml(q) + "</div>" +
-        (qaRelRowHtml(q) ? "<div class='relrow'>" + qaRelRowHtml(q) + "</div>" : "") + "</div><span class='caret'>▾</span></div>" +
-        "<div class='qbody'><div class='ans-essence'><b>一句话本质（先背这句）：</b>" + esc(q.essence) + "</div>" + formatQaBodyHtml(q.body) + "</div></div>";
+    var fb = $("#qaFoldBtn"), pb = $("#qaPrioBtn");
+    if (fb) { fb.classList.toggle("on", !!qaState.fold); fb.textContent = qaState.fold ? "📦 已按母题折叠" : "📄 已展开全部"; }
+    if (pb) { pb.classList.toggle("on", !!qaState.prioSort); pb.textContent = qaState.prioSort ? "🔥 重点已置顶" : "🔢 原题号序"; }
+    var filtered = list.filter(function (q) {
+      if (qaState.ch !== "all" && String(q.ch) !== qaState.ch) return false;
+      if (qaState.hwOnly && q.tags.indexOf("hw") < 0) return false;
+      if (qaState.hideSup && q.tags.indexOf("sup") >= 0) return false;
+      return true;
     });
-    $("#qaList").innerHTML = out || "<div class='card'>没有符合条件的题目。</div>";
-    $("#qaCount").textContent = "当前显示 " + shown + " / " + list.length + " 题";
+    filtered.sort(function (a, b) {
+      if (a.ch !== b.ch) return a.ch - b.ch;
+      if (qaState.prioSort) {
+        var pa = petroQaScore(a), pb2 = petroQaScore(b);
+        if (pa !== pb2) return pb2 - pa;
+      }
+      return a.no - b.no;
+    });
+    var out = "", showChHdr = (qaState.ch === "all");
+    if (!qaState.fold) {
+      var lastCh = -1;
+      filtered.forEach(function (q) {
+        if (showChHdr && q.ch !== lastCh) {
+          lastCh = q.ch;
+          var chCnt = filtered.filter(function (x) { return x.ch === lastCh; }).length;
+          out += "<div class='ch-sec-hdr'><span class='ch-sec-title'>📘 " + esc(PETRO_CH_TITLES[lastCh] || ("第" + lastCh + "章")) + "</span><span class='ch-sec-meta'>共 " + chCnt + " 题" + (qaState.prioSort ? " · 重点已排前" : "") + "</span></div>";
+        }
+        out += renderQaItemHtml(q);
+      });
+      $("#qaList").innerHTML = out || "<div class='card'>没有符合条件的题目。</div>";
+      $("#qaCount").textContent = "当前显示 " + filtered.length + " / " + list.length + " 题";
+    } else {
+      var gMap = {}, groups = [];
+      filtered.forEach(function (q) {
+        var meta = PETRO_QA_GROUPS[q.id];
+        var gid = meta ? meta.gid : ("solo_" + q.id);
+        if (!gMap[gid]) {
+          gMap[gid] = { gid: gid, ch: q.ch, title: meta ? meta.title : "", items: [] };
+          groups.push(gMap[gid]);
+        }
+        gMap[gid].items.push(q);
+      });
+      groups.sort(function (a, b) {
+        if (a.ch !== b.ch) return a.ch - b.ch;
+        if (qaState.prioSort) {
+          var pa = petroQaScore(a.items[0]), pb2 = petroQaScore(b.items[0]);
+          if (pa !== pb2) return pb2 - pa;
+        }
+        return a.items[0].no - b.items[0].no;
+      });
+      var foldedN = filtered.length - groups.length;
+      if (foldedN > 0) {
+        out += "<div class='fold-bar-tip'><span>📦 <b>同考法母题折叠</b>：已将 " + filtered.length + " 道思考题归并为 <b>" + groups.length + " 组母题</b>（折叠 " + foldedN + " 道同源思考题），每章手写/计算/高分必背题排最前。</span><button type='button' class='btn ghost sm' data-qa-unfold='1'>展开全部 " + filtered.length + " 题</button></div>";
+      }
+      var lastCh2 = -1;
+      groups.forEach(function (g) {
+        if (showChHdr && g.ch !== lastCh2) {
+          lastCh2 = g.ch;
+          var chGs = groups.filter(function (x) { return x.ch === lastCh2; });
+          var chQs = chGs.reduce(function (s, x) { return s + x.items.length; }, 0);
+          out += "<div class='ch-sec-hdr'><span class='ch-sec-title'>📘 " + esc(PETRO_CH_TITLES[lastCh2] || ("第" + lastCh2 + "章")) + "</span><span class='ch-sec-meta'>" + chGs.length + " 组母题（原 " + chQs + " 题）" + (qaState.prioSort ? " · 重点必考排最前" : "") + "</span></div>";
+        }
+        var lead = g.items[0], dups = g.items.slice(1);
+        if (!dups.length) {
+          out += "<div class='mother-group'>" + renderQaItemHtml(lead) + "</div>";
+        } else {
+          var isOpen = qaState.allOpen || !!PETRO_QA_OPEN_FOLDS[g.gid];
+          out += "<div class='mother-group has-dups'>" + renderQaItemHtml(lead) +
+            "<details class='dup-fold' data-qa-fold-gid='" + esc(g.gid) + "'" + (isOpen ? " open" : "") + ">" +
+            "<summary class='dup-fold-sum'><span class='dup-fold-left'><span class='dup-fold-cnt'>同考法 +" + dups.length + " 题</span>" +
+            "<span class='dup-fold-title'>" + esc(g.title) + "</span>" +
+            "<span class='dup-fold-meta'>（" + dups.map(function (x) { return "Q" + x.ch + "-" + x.no; }).join(" / ") + "）</span></span>" +
+            "<span class='dup-fold-cta'>展开同源思考题</span></summary>" +
+            "<div class='dup-fold-body'>" + dups.map(renderQaItemHtml).join("") + "</div>" +
+            "</details></div>";
+        }
+      });
+      $("#qaList").innerHTML = out || "<div class='card'>没有符合条件的题目。</div>";
+      $("#qaList").querySelectorAll("details.dup-fold").forEach(function (d) {
+        d.addEventListener("toggle", function () { PETRO_QA_OPEN_FOLDS[d.getAttribute("data-qa-fold-gid")] = d.open; });
+      });
+      $("#qaCount").textContent = "精简 " + groups.length + " 组母题 / 原 " + filtered.length + " 题";
+    }
     $("#qaToggleAll").textContent = qaState.allOpen ? "全部收起" : "全部展开";
   }
   function initQA() {
@@ -10578,6 +10787,9 @@ window.PETRO_MODULES.ch6 = function (api) {
       var b = e.target.closest("button[data-ch]"); if (!b) return;
       qaState.ch = b.getAttribute("data-ch"); qaState.allOpen = false; qaState.open = {}; renderQA();
     });
+    if ($("#qaFoldBtn")) $("#qaFoldBtn").addEventListener("click", function () { qaState.fold = !qaState.fold; renderQA(); });
+    if ($("#qaPrioBtn")) $("#qaPrioBtn").addEventListener("click", function () { qaState.prioSort = !qaState.prioSort; renderQA(); });
+    $("#qaList").addEventListener("click", function (e) { if (e.target.closest("[data-qa-unfold]")) { qaState.fold = false; renderQA(); } });
     $("#qaHwOnly").addEventListener("click", function () { qaState.hwOnly = !qaState.hwOnly; qaState.allOpen = false; renderQA(); });
     $("#qaHideSup").addEventListener("click", function () { qaState.hideSup = !qaState.hideSup; qaState.allOpen = false; renderQA(); });
     $("#qaToggleAll").addEventListener("click", function () {
@@ -10626,12 +10838,25 @@ window.PETRO_MODULES.ch6 = function (api) {
   }
   function renderQuiz() {
     $$("#qzFilter button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-f") === qzFilter); });
+    var fb = $("#qzFoldBtn"), pb = $("#qzPrioBtn");
+    if (fb) { fb.classList.toggle("on", !!qzFoldOn); fb.textContent = qzFoldOn ? "📦 已按母题折叠" : "📄 已展开全部"; }
+    if (pb) { pb.classList.toggle("on", !!qzPrioOn); pb.textContent = qzPrioOn ? "🔥 重点已置顶" : "🔢 原题序"; }
     var items = D.quiz.filter(function (q) {
       if (qzTopicFilter && qzTopicFilter.qids.indexOf(q.id) === -1) return false;
       if (qzFilter === "all") return true;
       if (qzFilter === "wrong") { var s = qzState[q.id]; return s && s.correct === false; }
       return q.type === qzFilter;
     });
+    var idxOrig = {};
+    D.quiz.forEach(function (q, i) { idxOrig[q.id] = i; });
+    if (qzPrioOn) {
+      items = items.slice().sort(function (a, b) {
+        if (a.ch !== b.ch) return a.ch - b.ch;
+        var pa = petroQzScore(a), pb2 = petroQzScore(b);
+        if (pa !== pb2) return pb2 - pa;
+        return idxOrig[a.id] - idxOrig[b.id];
+      });
+    }
     var out = "";
     if (qzTopicFilter) {
       var doneInTopic = qzTopicFilter.qids.filter(function (id) { return qzState[id] && qzState[id].done; }).length;
@@ -10642,57 +10867,70 @@ window.PETRO_MODULES.ch6 = function (api) {
         "</div><div style='display:flex;gap:6px;flex-wrap:wrap'>" + qzTopicFilter.backHtml +
         "<button type='button' class='btn ghost sm' data-clear-qz-topic='1'>显示全部 " + D.quiz.length + " 题</button></div></div>";
     }
-    items.forEach(function (q, idx) {
-      var s = qzState[q.id] || {};
-      var k = q.type === "mc" ? "选择题" : (q.type === "fill" ? "填空题" : "简答题");
-      out += "<div class='qz-card' data-qz='" + q.id + "' data-type='" + q.type + "'>" +
-        "<div class='qz-k'>" + k + " · 第" + q.ch + "章 · " + (idx + 1) + "</div>" +
-        "<div class='qz-q'>" + esc(q.q) + "</div>";
-      if (q.type === "mc") {
-        out += "<div class='opts'>";
-        q.opts.forEach(function (o, i) {
-          var cls = "opt";
-          if (s.done) {
-            if (i === q.ans) cls += " ok";
-            else if (s.picked === i) cls += " bad";
-          } else if (s.picked === i) cls += " sel";
-          out += "<div class='" + cls + "' data-opt='" + i + "'><span class='k'>" + "ABCD"[i] + "</span><span>" + esc(o) + "</span></div>";
-        });
-        out += "</div>";
-      } else if (q.type === "fill") {
-        var vcls = "blank" + (s.done ? (s.correct ? " ok" : " bad") : "");
-        out += "<div class='btnrow'><input class='" + vcls + "' data-blank='1' placeholder='填答案' value='" + esc(s.val || "") + "'><button class='btn sm' data-check='1'>检查</button></div>";
-      } else {
-        out += "<div class='btnrow'><button class='btn sm' data-show='1'>" + (s.shown ? "收起要点" : "看参考要点（自查）") + "</button></div>";
-        out += "<div class='qz-fb" + (s.shown ? " show" : "") + "' data-shortbox='1'><b>答题要点（逐条自查）：</b><ul style='margin:6px 0 0 18px'>";
-        q.keys.forEach(function (key, ki) {
-          out += "<li style='margin:4px 0'><label style='cursor:pointer'><input type='checkbox' data-selfkey='" + ki + "'" + ((s.self && s.self[ki]) ? " checked" : "") + "> " + esc(key) + "</label></li>";
-        });
-        out += "</ul><div class='small muted' style='margin-top:6px'>" + plainLinesHtml(esc(q.exp || "")) + " <a href='#qa' data-qach='" + q.ch + "'>去全解 →</a></div></div>";
-      }
-      if (q.type !== "short") {
-        out += "<div class='qz-fb" + (s.done ? " show " + (s.correct ? "ok" : "bad") : "") + "' data-fb='1'>" + (s.done ? (s.correct ? "✓ 正确。" : "✗ 再想想。") + plainLinesHtml(esc(q.exp || "")) : "") + "</div>";
-      }
-      var qm = QZ_META[q.id];
-      if (qm && (qm.qaId || (qm.fids && qm.fids.length))) {
-        out += "<div class='klink-bar'><span class='klink-lbl'>🔗 考点联动</span>";
-        if (qm.qaId) {
-          var qaObj = qById(qm.qaId);
-          if (qaObj) {
-            out += "<a class='klink-chip kl-q' href='#qa' data-qa='" + esc(qaObj.id) + "'>📝 思考题 Q" + qaObj.ch + "-" + qaObj.no + " · " + esc(qShort(qaObj).slice(0, 14)) + (qShort(qaObj).length > 14 ? "…" : "") + "</a>";
-          }
+    var showChHdr = (!qzTopicFilter && qzPrioOn);
+    if (!qzFoldOn) {
+      var lastCh = -1;
+      items.forEach(function (q, idx) {
+        if (showChHdr && q.ch !== lastCh) {
+          lastCh = q.ch;
+          var chCnt = items.filter(function (x) { return x.ch === lastCh; }).length;
+          out += "<div class='ch-sec-hdr'><span class='ch-sec-title'>📘 " + esc(PETRO_CH_TITLES[lastCh] || ("第" + lastCh + "章")) + "</span><span class='ch-sec-meta'>共 " + chCnt + " 题 · 重点已排前</span></div>";
         }
-        (qm.fids || []).slice(0, 3).forEach(function (fid) {
-          var f = (LINKS.features || {})[fid]; if (!f) return;
-          var cls = fid.indexOf("k") === 0 ? "kl-k" : "kl-lab";
-          var ico = fid.indexOf("k") === 0 ? "🚩 " : (fid.indexOf("calc") === 0 ? "🧮 " : "🔬 ");
-          out += "<a class='klink-chip " + cls + "' href='" + f.hash + "' data-jump='" + esc(fid) + "'>" + ico + esc(f.short) + "</a>";
+        out += renderQzCardHtml(q, idx);
+      });
+    } else {
+      var gMap = {}, groups = [];
+      items.forEach(function (q) {
+        var meta = PETRO_QZ_GROUPS[q.id];
+        var gid = meta ? meta.gid : ("solo_" + q.id);
+        if (!gMap[gid]) {
+          gMap[gid] = { gid: gid, ch: q.ch, title: meta ? meta.title : "", items: [] };
+          groups.push(gMap[gid]);
+        }
+        gMap[gid].items.push(q);
+      });
+      if (qzPrioOn) {
+        groups.sort(function (a, b) {
+          if (a.ch !== b.ch) return a.ch - b.ch;
+          var pa = petroQzScore(a.items[0]), pb2 = petroQzScore(b.items[0]);
+          if (pa !== pb2) return pb2 - pa;
+          return b.items.length - a.items.length;
         });
-        out += "</div>";
       }
-      out += "</div>";
-    });
+      var foldedN = items.length - groups.length;
+      if (foldedN > 0) {
+        out += "<div class='fold-bar-tip'><span>📦 <b>同考法母题折叠已开启</b>：已将 " + items.length + " 道自测题精简为 <b>" + groups.length + " 组母题</b>（折叠 " + foldedN + " 道同考点重复题），每章高频重点排最前。</span><button type='button' class='btn ghost sm' data-qz-unfold='1'>展开全部 " + items.length + " 题</button></div>";
+      }
+      var lastCh2 = -1, dispIdx = 0;
+      groups.forEach(function (g) {
+        if (showChHdr && g.ch !== lastCh2) {
+          lastCh2 = g.ch;
+          var chGs = groups.filter(function (x) { return x.ch === lastCh2; });
+          var chQs = chGs.reduce(function (s, x) { return s + x.items.length; }, 0);
+          out += "<div class='ch-sec-hdr'><span class='ch-sec-title'>📘 " + esc(PETRO_CH_TITLES[lastCh2] || ("第" + lastCh2 + "章")) + "</span><span class='ch-sec-meta'>" + chGs.length + " 组母题（原 " + chQs + " 题） · 重点必考排最前</span></div>";
+        }
+        var lead = g.items[0], dups = g.items.slice(1);
+        var leadHtml = renderQzCardHtml(lead, dispIdx++);
+        if (!dups.length) {
+          out += "<div class='mother-group'>" + leadHtml + "</div>";
+        } else {
+          var doneDup = dups.filter(function (x) { var st = qzState[x.id]; return st && (st.done || st.shown); }).length;
+          var isOpen = !!PETRO_QZ_OPEN_FOLDS[g.gid];
+          out += "<div class='mother-group has-dups'>" + leadHtml +
+            "<details class='dup-fold' data-qz-fold-gid='" + esc(g.gid) + "'" + (isOpen ? " open" : "") + ">" +
+            "<summary class='dup-fold-sum'><span class='dup-fold-left'><span class='dup-fold-cnt'>同考法 +" + dups.length + " 题</span>" +
+            "<span class='dup-fold-title'>" + esc(g.title) + "</span>" +
+            "<span class='dup-fold-meta'>（含 " + esc(petroQzTypeSummary(dups)) + " · 已练 " + doneDup + "/" + dups.length + "）</span></span>" +
+            "<span class='dup-fold-cta'>展开对比</span></summary>" +
+            "<div class='dup-fold-body'>" + dups.map(function (dq, di) { return renderQzCardHtml(dq, di); }).join("") + "</div>" +
+            "</details></div>";
+        }
+      });
+    }
     $("#quizList").innerHTML = out || "<div class='card'>这一栏暂时没有题目。</div>";
+    $("#quizList").querySelectorAll("details.dup-fold").forEach(function (d) {
+      d.addEventListener("toggle", function () { PETRO_QZ_OPEN_FOLDS[d.getAttribute("data-qz-fold-gid")] = d.open; });
+    });
     qzUpdateStats();
   }
   function initQuiz() {
@@ -10700,6 +10938,9 @@ window.PETRO_MODULES.ch6 = function (api) {
       var b = e.target.closest("button[data-f]"); if (!b) return;
       qzFilter = b.getAttribute("data-f"); renderQuiz();
     });
+    if ($("#qzFoldBtn")) $("#qzFoldBtn").addEventListener("click", function () { qzFoldOn = !qzFoldOn; renderQuiz(); });
+    if ($("#qzPrioBtn")) $("#qzPrioBtn").addEventListener("click", function () { qzPrioOn = !qzPrioOn; renderQuiz(); });
+    $("#quizList").addEventListener("click", function (e) { if (e.target.closest("[data-qz-unfold]")) { qzFoldOn = false; renderQuiz(); } });
     $("#qzReset").addEventListener("click", function () {
       if (!confirm("清空全部自测记录和错题本？")) return;
       qzState = {}; qzSave(); renderQuiz(); toast("已清空自测记录");
