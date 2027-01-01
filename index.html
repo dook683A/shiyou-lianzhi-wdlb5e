@@ -2223,6 +2223,123 @@ ul .qb-line + .qb-line, .qbody li .qb-line + .qb-line { border-top: 0; margin-to
 }
 </style>
 
+
+<style id="v11-petro-fullguide-style">
+.fg-open-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid #1f6fd0;background:linear-gradient(135deg,#1a55b0 0%,#2a7fdc 100%);color:#fff;cursor:pointer;line-height:1.35;box-shadow:0 2px 6px rgba(26,85,176,.22);transition:transform .12s,filter .12s;white-space:nowrap}
+.fg-open-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+body.fg-lock{overflow:hidden!important}
+.fg-overlay{position:fixed;inset:0;z-index:320;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#eef2f7;color:#17212e;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.fg-overlay.open{display:block}
+.fg-topbar{position:sticky;top:0;z-index:330;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #d9e3ee}
+.fg-top-title{font-size:13.5px;font-weight:800;color:#1a55b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fg-tbtn{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:700;border:1px solid #cbd9ea;background:#f3f8fe;color:#1a55b0;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background .12s}
+.fg-tbtn:hover{background:#e1effc}
+.fg-tbtn.ghost{background:#fff;color:#334155}
+.fg-tbtn.icon{width:32px;height:32px;padding:0;justify-content:center;font-size:15px}
+@media (max-width:480px){.fg-topbar{padding:7px 10px;gap:6px}.fg-tbtn{padding:5px 9px;font-size:12px}.fg-top-title{font-size:12.5px}}
+.fg-wrap{max-width:620px;margin:0 auto;padding:0 12px 48px}
+.fg-hero{background:linear-gradient(135deg,#1a55b0 0%,#2a7fdc 55%,#3aa6d8 100%);color:#fff;padding:20px 18px 18px;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(26,85,176,.22);margin-bottom:12px}
+.fg-kicker{font-size:12px;font-weight:700;opacity:.92;letter-spacing:.02em;margin-bottom:6px}
+.fg-hero h1{margin:0;font-size:20px;line-height:1.38;font-weight:800;color:#fff}
+.fg-sub{margin:7px 0 0;font-size:12.5px;line-height:1.55;opacity:.92;color:#f0f8ff}
+.fg-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.fg-chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.20);border:1px solid rgba(255,255,255,.32);color:#fff;backdrop-filter:blur(4px)}
+.fg-toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:4px 0}
+.fg-toc-btn{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid #d3e3f6;background:#fff;color:#1a55b0;cursor:pointer;transition:all .12s}
+.fg-toc-btn:hover{background:#1a55b0;color:#fff;border-color:#1a55b0}
+.fg-card,.fg-qcard{background:#fff;border:1px solid #e3eaf3;border-radius:16px;padding:15px 15px 14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(23,33,46,.06)}
+.fg-qcard{border-top:4px solid #2f7fd0}
+.fg-card h2,.fg-qcard h2{margin:0 0 10px;font-size:16px;line-height:1.4;font-weight:800;color:#122032;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fg-no{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:#1f6fd0;color:#fff;font-size:12.5px;font-weight:800;flex-shrink:0}
+.fg-no.alt{background:#0e7490}
+.fg-no.warn{background:#d9534f}
+.fg-tt{flex:1;min-width:140px}
+.fg-ans{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#eaf8f0;color:#15803d;border:1px solid #bbf7d0}
+.fg-lead{margin:0 0 10px;font-size:13.5px;line-height:1.7;color:#273649}
+.fg-tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+.fg-tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.55}
+.fg-tbl th{background:#eef4fb;color:#12315a;font-weight:800;text-align:left;padding:7px 9px;border:1px solid #d9e3ee;white-space:nowrap}
+.fg-tbl td{padding:7px 9px;border:1px solid #d9e3ee;color:#1e293b;vertical-align:top}
+.fg-formula{background:#f3f8fe;border-left:4px solid #2f7fd0;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:13.5px;line-height:1.95;color:#12315a;overflow-x:auto}
+.fg-formula.sm{font-size:12.5px;padding:8px 10px;line-height:1.8}
+.fg-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15;font-size:.94em}
+.fg-num{padding:0 4px 2px;border-bottom:1.4px solid currentColor;text-align:center}
+.fg-den{padding:2px 4px 0;text-align:center}
+.fg-ov{text-decoration:overline;font-weight:700}
+.fg-ok{background:#eaf8f0;border-left:4px solid #16a36a;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:13px;line-height:1.68;color:#14532d}
+.fg-tip{background:#fff7e2;border-left:4px solid #e8a91c;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:13px;line-height:1.68;color:#78350f}
+.fg-bad{background:#fdeeec;border-left:4px solid #d9534f;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:13px;line-height:1.68;color:#7f1d1d}
+.fg-note{background:#f1f5f9;border-left:4px solid #94a3b8;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:12.8px;line-height:1.68;color:#334155}
+.fg-optblock{background:#faf8ff;border:1.5px dashed #c9b5f3;border-radius:12px;padding:11px 12px;margin:12px 0}
+.fg-pill-alt{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:#efe9fd;color:#5b32b0}
+.fg-bu-card{padding:0;overflow:hidden}
+.fg-bu-sum{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;font-size:14.5px;color:#122032;user-select:none}
+.fg-bu-sum::-webkit-details-marker{display:none}
+.fg-bu-sum:hover{background:#f6fafe}
+.fg-bu-cta{font-size:12px;font-weight:700;color:#0e7490;white-space:nowrap}
+.fg-bu-fold[open] > .fg-bu-sum .fg-bu-cta{font-size:0}
+.fg-bu-fold[open] > .fg-bu-sum .fg-bu-cta::after{content:"收起补课 ▴";font-size:12px}
+.fg-bu-body{padding:2px 15px 15px;border-top:1px dashed #e2eaf3}
+.fg-bl{margin:8px 0 0;padding-left:18px;font-size:13.2px;line-height:1.72;color:#273649}
+.fg-bl li{margin:5px 0}
+.fg-bl li::marker{color:#1f6fd0}
+.fg-given{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.75;color:#1e293b}
+.fg-given li{position:relative;padding-left:16px;margin:6px 0}
+.fg-given li::before{content:"▸";position:absolute;left:0;top:0;color:#1f6fd0;font-weight:800}
+.fg-stpw{display:flex;flex-direction:column;gap:10px}
+.fg-stpc{border:1px solid #d3e3f6;border-radius:12px;padding:10px 10px 8px;background:#fbfdff}
+.fg-stph{display:flex;align-items:center;gap:7px;font-size:14.5px;color:#122032;margin-bottom:4px}
+.fg-stpn{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:#1a5fb0;color:#fff;font-size:12px;font-weight:800;flex-shrink:0}
+.fg-stpt{margin:0 0 6px;font-size:13px;line-height:1.65;color:#334155}
+.fg-svgbox,.fg-fig{margin:8px 0;text-align:center}
+.fg-svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:10px;border:1px solid #e2eaf3}
+.fg-hl{paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round}
+.fg-cap{font-size:12px;color:#64748b;margin-top:5px}
+.fg-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.fg-step{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.72;color:#1e293b}
+.fg-sn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-top:2px;border-radius:50%;background:#e1effc;color:#1a55b0;font-size:11.5px;font-weight:800;flex-shrink:0}
+.fg-opt-ok{display:inline-block;padding:1px 7px;border-radius:6px;background:#eaf8f0;color:#15803d;font-weight:800;font-size:12px}
+.fg-opt-bad{display:inline-block;padding:1px 7px;border-radius:6px;background:#fdeeec;color:#b91c1c;font-weight:700;font-size:12px}
+.fg-srcbox{border:1px solid #d9e3ee;border-radius:12px;padding:10px 12px;margin:10px 0;background:#fbfdff}
+.fg-srchead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:#122032}
+.fg-fid{display:inline-flex;padding:2px 8px;border-radius:6px;background:#1a55b0;color:#fff;font-size:11.5px;font-weight:800}
+.fg-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fg-th{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;width:82px;border:1px solid #cbd9ea;border-radius:8px;background:#fff;cursor:pointer;transition:transform .12s,border-color .12s}
+.fg-th:hover{transform:translateY(-2px);border-color:#1f6fd0}
+.fg-th img{width:72px;height:94px;object-fit:cover;border-radius:5px;display:block;background:#eef2f7}
+.fg-tc{font-size:11px;font-weight:700;color:#334155;text-align:center;line-height:1.25}
+.fg-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;padding:12px 4px;font-size:12px;color:#64748b;border-top:1px solid #d9e3ee}
+.fg-lb{position:fixed;inset:0;z-index:420;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,14,23,.95);padding:16px;cursor:zoom-out}
+.fg-lb.open{display:flex}
+.fg-lb-top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(8,14,23,.82);color:#e2e8f0;font-size:12.5px}
+.fg-lbx{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:16px;cursor:pointer}
+.fg-lb img{max-width:96vw;max-height:80vh;object-fit:contain;border-radius:8px;box-shadow:0 12px 36px rgba(0,0,0,.55)}
+.fg-lb-cap{margin-top:10px;color:#cbd5e1;font-size:13px;font-weight:700;text-align:center}
+/* Dark mode harmony */
+[data-theme="dark"] .fg-overlay{background:#0b131e;color:#e2e8f0}
+[data-theme="dark"] .fg-topbar{background:rgba(15,23,36,.94);border-bottom-color:#223247}
+[data-theme="dark"] .fg-top-title{color:#7dd3fc}
+[data-theme="dark"] .fg-tbtn{background:#162436;border-color:#2a405c;color:#93c5fd}
+[data-theme="dark"] .fg-tbtn.ghost{background:#111c2b;color:#cbd5e1}
+[data-theme="dark"] .fg-toc-btn{background:#132030;border-color:#253a54;color:#93c5fd}
+[data-theme="dark"] .fg-card,[data-theme="dark"] .fg-qcard{background:#131f2e;border-color:#223247;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+[data-theme="dark"] .fg-card h2,[data-theme="dark"] .fg-qcard h2,[data-theme="dark"] .fg-stph,[data-theme="dark"] .fg-srchead,[data-theme="dark"] .fg-bu-sum{color:#f1f5f9}
+[data-theme="dark"] .fg-lead,[data-theme="dark"] .fg-bl,[data-theme="dark"] .fg-given,[data-theme="dark"] .fg-step,[data-theme="dark"] .fg-stpt{color:#cbd5e1}
+[data-theme="dark"] .fg-tbl th{background:#1b2c42;color:#93c5fd;border-color:#2a405c}
+[data-theme="dark"] .fg-tbl td{border-color:#25374e;color:#e2e8f0}
+[data-theme="dark"] .fg-formula{background:#102238;border-left-color:#38bdf8;color:#dbeafe}
+[data-theme="dark"] .fg-ok{background:#0d291e;border-left-color:#22c55e;color:#bbf7d0}
+[data-theme="dark"] .fg-tip{background:#2d220d;border-left-color:#f59e0b;color:#fde68a}
+[data-theme="dark"] .fg-bad{background:#2d1417;border-left-color:#f87171;color:#fecaca}
+[data-theme="dark"] .fg-note{background:#182433;border-left-color:#64748b;color:#cbd5e1}
+[data-theme="dark"] .fg-optblock{background:#1d1630;border-color:#6d4db8}
+[data-theme="dark"] .fg-pill-alt{background:#31215a;color:#ddd6fe}
+[data-theme="dark"] .fg-stpc,[data-theme="dark"] .fg-srcbox{background:#0f1a28;border-color:#253850}
+[data-theme="dark"] .fg-th{background:#131f2e;border-color:#2a405c}
+[data-theme="dark"] .fg-tc{color:#cbd5e1}
+[data-theme="dark"] .fg-ans{background:#0d291e;color:#86efac;border-color:#166534}
+[data-theme="dark"] .fg-bu-sum:hover{background:#18283b}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -3553,7 +3670,7 @@ ul .qb-line + .qb-line, .qbody li .qb-line + .qb-line { border-top: 0; margin-to
 
 <!-- ================= ① 平均沸点 ================= -->
 <div class="card" id="calc-bp">
-  <h2>① 平均沸点（作业题 1） <span class="h-note">恩氏蒸馏五点：10 / 30 / 50 / 70 / 90%</span></h2>
+  <h2>① 平均沸点（作业题 1） <span class="h-note">恩氏蒸馏五点：10 / 30 / 50 / 70 / 90%</span> <button type="button" class="fg-open-btn" style="margin-left:8px;vertical-align:middle" data-open-guide="calc:bp">📖 全面精讲</button></h2>
   <div class="cl-modebar">
     <div class="seg" id="bpMode" role="tablist" aria-label="平均沸点模式切换">
       <button type="button" data-mode="demo" class="on">实时演示 / 验算</button>
@@ -3621,7 +3738,7 @@ ul .qb-line + .qb-line, .qbody li .qb-line + .qb-line { border-top: 0; margin-to
 
 <!-- ================= ② 密度换算 ================= -->
 <div class="card mt16" id="calc-density">
-  <h2>② 密度换算（作业题 2） <span class="h-note">d<sub>4</sub><sup>20</sup> → d<sub>15.6</sub><sup>15.6</sup> → API°</span></h2>
+  <h2>② 密度换算（作业题 2） <span class="h-note">d<sub>4</sub><sup>20</sup> → d<sub>15.6</sub><sup>15.6</sup> → API°</span> <button type="button" class="fg-open-btn" style="margin-left:8px;vertical-align:middle" data-open-guide="calc:density">📖 全面精讲</button></h2>
   <div class="cl-modebar">
     <div class="seg" id="denMode" role="tablist" aria-label="密度换算模式切换">
       <button type="button" data-mode="demo" class="on">实时演示 / 验算</button>
@@ -3681,7 +3798,7 @@ ul .qb-line + .qb-line, .qbody li .qb-line + .qb-line { border-top: 0; margin-to
 
 <!-- ================= ③ 混合油品密度 ================= -->
 <div class="card mt16" id="calc-mix">
-  <h2>③ 混合油品密度（作业题 3） <span class="h-note">ρ<sub>混</sub>＝ΣW<sub>i</sub> / Σ(W<sub>i</sub>/ρ<sub>i</sub>)</span></h2>
+  <h2>③ 混合油品密度（作业题 3） <span class="h-note">ρ<sub>混</sub>＝ΣW<sub>i</sub> / Σ(W<sub>i</sub>/ρ<sub>i</sub>)</span> <button type="button" class="fg-open-btn" style="margin-left:8px;vertical-align:middle" data-open-guide="calc:mix">📖 全面精讲</button></h2>
   <div class="cl-modebar">
     <div class="seg" id="mixMode" role="tablist" aria-label="混合密度模式切换">
       <button type="button" data-mode="demo" class="on">实时演示 / 验算</button>
@@ -3740,7 +3857,7 @@ ul .qb-line + .qb-line, .qbody li .qb-line + .qb-line { border-top: 0; margin-to
 
 <!-- ================= ④ 恩氏蒸馏 → 平衡汽化 ================= -->
 <div class="card mt16" id="calc-efv">
-  <h2>④ 恩氏蒸馏 → 平衡汽化 换算演练（P60–P61） <span class="h-note">热裂化校正 → 10~70% 斜率 → 50% 锚点 → 两端推算</span></h2>
+  <h2>④ 恩氏蒸馏 → 平衡汽化 换算演练（P60–P61） <span class="h-note">热裂化校正 → 10~70% 斜率 → 50% 锚点 → 两端推算</span> <button type="button" class="fg-open-btn" style="margin-left:8px;vertical-align:middle" data-open-guide="calc:efv">📖 全面精讲</button></h2>
   <div class="cl-modebar">
     <div class="seg" id="efvMode" role="tablist" aria-label="恩氏换算模式切换">
       <button type="button" data-mode="demo" class="on">6 步演示与曲线图</button>
@@ -3864,7 +3981,7 @@ ul .qb-line + .qb-line, .qbody li .qb-line + .qb-line { border-top: 0; margin-to
 
 <!-- ================= ⑤ 常压塔热平衡 ================= -->
 <div class="card mt16" id="calc-hb">
-  <h2>⑤ 常压塔热平衡 → 回流热 → 回流量（教学算例，可改） <span class="h-note">P62–P69 公式链 · 呼应 Q5-6 / Q5-9</span></h2>
+  <h2>⑤ 常压塔热平衡 → 回流热 → 回流量（教学算例，可改） <span class="h-note">P62–P69 公式链 · 呼应 Q5-6 / Q5-9</span> <button type="button" class="fg-open-btn" style="margin-left:8px;vertical-align:middle" data-open-guide="calc:hb">📖 全面精讲</button></h2>
   <div class="cl-modebar">
     <div class="seg" id="hbMode" role="tablist" aria-label="常压塔热平衡模式切换">
       <button type="button" data-mode="demo" class="on">实时演示 / 验算</button>
@@ -10090,7 +10207,7 @@ window.PETRO_MODULES.ch6 = function (api) {
   /* =======================================================
      PAGE META（80 页课件照片）
   ======================================================= */
-  var PAGE_META = [
+  var PAGE_META = window.PETRO_PAGE_META = [
     { t: "空白页（Goodnotes）", ch: 0, blank: true },
     { t: "1. 石油馏分的烃类组成（手写“重要”，旁注各馏分沸程）", ch: 2, hot: true },
     { t: "含硫化合物分布规律、微量元素种类", ch: 2 },
@@ -10548,14 +10665,14 @@ window.PETRO_MODULES.ch6 = function (api) {
     return "<div class='qitem" + (open ? " open" : "") + "' data-qid='" + q.id + "'>" +
       "<div class='qhead' data-qhead='1'><span class='qn'>Q" + q.ch + "-" + q.no + "</span><div style='flex:1'>" +
       "<div class='qt'>" + petroQaBadge(q) + esc(q.q) + "</div><div class='tags'>" + tagHtml(q) + "</div>" +
-      (qaRelRowHtml(q) ? "<div class='relrow'>" + qaRelRowHtml(q) + "</div>" : "") + "</div><span class='caret'>▾</span></div>" +
+      (qaRelRowHtml(q) ? "<div class='relrow'>" + qaRelRowHtml(q) + "</div>" : "") + "</div><button type='button' class='fg-open-btn' style='align-self:center;margin-right:4px' data-open-guide='qa:" + q.id + "'>📖 全面精讲</button><span class='caret'>▾</span></div>" +
       "<div class='qbody'><div class='ans-essence'><b>一句话本质（先背这句）：</b>" + esc(q.essence) + "</div>" + formatQaBodyHtml(q.body) + "</div></div>";
   }
   function renderQzCardHtml(q, idx) {
     var s = qzState[q.id] || {};
     var k = q.type === "mc" ? "选择题" : (q.type === "fill" ? "填空题" : "简答题");
     var out = "<div class='qz-card' data-qz='" + q.id + "' data-type='" + q.type + "'>" +
-      "<div class='qz-k'>" + petroQzBadge(q) + k + " · 第" + q.ch + "章 · #" + (idx + 1) + "</div>" +
+      "<div class='qz-k' style='display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap'><span>" + petroQzBadge(q) + k + " · 第" + q.ch + "章 · #" + (idx + 1) + "</span><button type='button' class='fg-open-btn' data-open-guide='qz:" + q.id + "'>📖 全面精讲</button></div>" +
       "<div class='qz-q'>" + esc(q.q) + "</div>";
     if (q.type === "mc") {
       out += "<div class='opts'>";
@@ -11617,5 +11734,998 @@ window.PETRO_MODULES.ch6 = function (api) {
 })();
 </script>
 
+
+<script id="v11-petro-fullguide-js">
+/* ==========================================================================
+   石油炼制 v11 · 全景精讲 SVG 图库
+   燃料型常减压原则流程图(5步渐进) / 常压塔负荷与热平衡 / 减压塔剖面 / 腐蚀一脱三注 / 分类标尺 / 汽柴油机对照
+   ========================================================================== */
+var PT_GUIDE_SVGS = (function () {
+  /* ---------- 1. 燃料型常减压蒸馏原则流程图「一格一步」5 步渐进 SVG（对应 c5q10 / s08 必考画图大题！） ---------- */
+  function cdduFlowStepSVG(step) {
+    var s = step || 5;
+    var out = '<svg class="fg-svg" viewBox="0 0 548 268" role="img" aria-label="燃料型常减压蒸馏原则流程图步' + s + '">' +
+      '<defs><marker id="pt-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1a5fb0"/></marker>' +
+      '<marker id="pt-ar-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#c2410c"/></marker></defs>' +
+      '<rect x="0" y="0" width="548" height="268" fill="#ffffff"/>';
+
+    // Step 1: 原油 -> 换热 -> 电脱盐 -> 换热
+    out += '<text x="10" y="138" font-size="10.2" font-weight="800" fill="#1e293b">原油</text>' +
+      '<line x1="34" y1="134" x2="54" y2="134" stroke="#1a5fb0" stroke-width="2" marker-end="url(#pt-ar)"/>' +
+      '<rect x="56" y="114" width="52" height="40" rx="7" fill="' + (s === 1 ? '#dbeafe' : '#eef6ff') + '" stroke="#1a5fb0" stroke-width="' + (s === 1 ? '2.2' : '1.5') + '"/>' +
+      '<text x="82" y="131" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1a5fb0">电脱盐</text>' +
+      '<text x="82" y="145" text-anchor="middle" font-size="8.6" fill="#475569">换热脱水</text>';
+
+    if (s >= 2) {
+      // Step 2: 初馏塔 (闪蒸塔)
+      out += '<line x1="108" y1="134" x2="128" y2="134" stroke="#1a5fb0" stroke-width="2" marker-end="url(#pt-ar)"/>' +
+        '<rect x="130" y="74" width="38" height="108" rx="14" fill="' + (s === 2 ? '#dbeafe' : '#f0f9ff') + '" stroke="#0284c7" stroke-width="' + (s === 2 ? '2.2' : '1.6') + '"/>' +
+        '<text x="149" y="124" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">初</text>' +
+        '<text x="149" y="138" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">馏</text>' +
+        '<text x="149" y="152" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">塔</text>' +
+        '<path d="M 149 74 L 149 34 L 188 34" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#pt-ar)"/>' +
+        '<text x="149" y="24" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">初顶气/初顶汽油</text>';
+    }
+
+    if (s >= 3) {
+      // Step 3: 常压炉 + 常压塔 + 侧线汽提 + 中段回流 + 塔底吹汽
+      out += '<path d="M 149 182 L 149 204 L 184 204" fill="none" stroke="#c2410c" stroke-width="1.8" marker-end="url(#pt-ar-r)"/>' +
+        '<text x="150" y="218" font-size="8.6" fill="#9a3412">拔头原油</text>' +
+        '<rect x="186" y="186" width="42" height="36" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>' +
+        '<text x="207" y="201" text-anchor="middle" font-size="9.5" font-weight="800" fill="#c2410c">常压</text>' +
+        '<text x="207" y="214" text-anchor="middle" font-size="9.5" font-weight="800" fill="#c2410c">加热炉</text>' +
+        '<path d="M 228 204 L 242 204 L 242 156 L 254 156" fill="none" stroke="#c2410c" stroke-width="1.8" marker-end="url(#pt-ar-r)"/>' +
+        // Atmospheric tower
+        '<rect x="256" y="42" width="44" height="162" rx="16" fill="' + (s === 3 ? '#dbeafe' : '#eff6ff') + '" stroke="#1a5fb0" stroke-width="' + (s === 3 ? '2.4' : '1.8') + '"/>' +
+        '<text x="278" y="116" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1a5fb0">常</text>' +
+        '<text x="278" y="132" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1a5fb0">压</text>' +
+        '<text x="278" y="148" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1a5fb0">塔</text>' +
+        // Overhead gasoline
+        '<path d="M 278 42 L 278 18 L 332 18" fill="none" stroke="#15803d" stroke-width="1.6" marker-end="url(#pt-ar)"/>' +
+        '<text x="336" y="22" font-size="9.2" font-weight="800" fill="#15803d">常顶汽油+瓦斯</text>' +
+        // Side draws + strippers (煤油/轻柴/重柴)
+        '<line x1="300" y1="74" x2="328" y2="74" stroke="#1a5fb0" stroke-width="1.5" marker-end="url(#pt-ar)"/>' +
+        '<text x="331" y="77" font-size="8.6" font-weight="700" fill="#1e293b">常一(煤油+汽提)</text>' +
+        '<line x1="300" y1="102" x2="328" y2="102" stroke="#1a5fb0" stroke-width="1.5" marker-end="url(#pt-ar)"/>' +
+        '<text x="331" y="105" font-size="8.6" font-weight="700" fill="#1e293b">常二(轻柴+汽提)</text>' +
+        '<line x1="300" y1="130" x2="328" y2="130" stroke="#1a5fb0" stroke-width="1.5" marker-end="url(#pt-ar)"/>' +
+        '<text x="331" y="133" font-size="8.6" font-weight="700" fill="#1e293b">常三(重柴+汽提)</text>' +
+        // Bottom steam
+        '<line x1="234" y1="178" x2="255" y2="178" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#pt-ar)"/>' +
+        '<text x="232" y="176" text-anchor="end" font-size="8.4" font-weight="700" fill="#0369a1">底吹汽</text>';
+    }
+
+    if (s >= 4) {
+      // Step 4: 减压炉 + 减压塔(两头细中间粗!)
+      out += '<path d="M 278 204 L 278 232 L 332 232" fill="none" stroke="#c2410c" stroke-width="1.8" marker-end="url(#pt-ar-r)"/>' +
+        '<text x="292" y="250" text-anchor="middle" font-size="8.8" font-weight="700" fill="#9a3412">常压重油(AR)</text>' +
+        '<rect x="334" y="214" width="44" height="34" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>' +
+        '<text x="356" y="229" text-anchor="middle" font-size="9.5" font-weight="800" fill="#c2410c">减压</text>' +
+        '<text x="356" y="242" text-anchor="middle" font-size="9.5" font-weight="800" fill="#c2410c">加热炉</text>' +
+        '<path d="M 378 231 L 404 231 L 404 166 L 420 166" fill="none" stroke="#c2410c" stroke-width="1.8" marker-end="url(#pt-ar-r)"/>' +
+        // Vacuum tower: slim top, wide middle, slim bottom!
+        '<path d="M 432 52 L 456 52 L 466 84 L 466 168 L 454 196 L 434 196 L 422 168 L 422 84 Z" fill="' + (s === 4 ? '#fef3c7' : '#fffbeb') + '" stroke="#d97706" stroke-width="' + (s === 4 ? '2.4' : '1.8') + '"/>' +
+        '<text x="444" y="118" text-anchor="middle" font-size="10.2" font-weight="800" fill="#b45309">减压塔</text>' +
+        '<text x="444" y="134" text-anchor="middle" font-size="8.5" fill="#92400e">两头细</text>' +
+        '<text x="444" y="146" text-anchor="middle" font-size="8.5" fill="#92400e">中间粗</text>' +
+        // Vacuum side draws
+        '<line x1="466" y1="96" x2="486" y2="96" stroke="#d97706" stroke-width="1.5" marker-end="url(#pt-ar)"/>' +
+        '<text x="488" y="99" font-size="8.4" font-weight="700" fill="#92400e">减一线</text>' +
+        '<line x1="466" y1="122" x2="486" y2="122" stroke="#d97706" stroke-width="1.5" marker-end="url(#pt-ar)"/>' +
+        '<text x="488" y="125" font-size="8.4" font-weight="700" fill="#92400e">减二/三线</text>' +
+        '<line x1="466" y1="148" x2="486" y2="148" stroke="#d97706" stroke-width="1.5" marker-end="url(#pt-ar)"/>' +
+        '<text x="488" y="151" font-size="8.4" font-weight="700" fill="#92400e">减四线</text>' +
+        '<line x1="444" y1="196" x2="444" y2="232" stroke="#7c2d12" stroke-width="2" marker-end="url(#pt-ar-r)"/>' +
+        '<text x="444" y="250" text-anchor="middle" font-size="9.2" font-weight="800" fill="#7c2d12">减压渣油(VR)</text>';
+    }
+
+    if (s >= 5) {
+      // Step 5: 减顶抽真空系统 + 中段循环回流标注
+      out += '<path d="M 444 52 L 444 30 L 460 30" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#pt-ar)"/>' +
+        '<rect x="462" y="16" width="52" height="28" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.6"/>' +
+        '<text x="488" y="29" text-anchor="middle" font-size="8.5" font-weight="800" fill="#6d28d9">抽真空</text>' +
+        '<text x="488" y="40" text-anchor="middle" font-size="8" fill="#5b21b6">蒸汽喷射器</text>' +
+        // Mid pumparound loop on atmospheric tower
+        '<path d="M 256 96 C 234 96, 234 74, 255 74" fill="none" stroke="#15803d" stroke-width="1.6" marker-end="url(#pt-ar)"/>' +
+        '<text x="231" y="88" text-anchor="end" font-size="8.2" font-weight="700" fill="#15803d">中段循环</text>';
+    }
+    out += '</svg>';
+    return out;
+  }
+
+  /* ---------- 2. 常压塔负荷剖面 + 中段循环回流 + 塔全热平衡控制体 SVG（c5q4/c5q6/c5q7/c5q9） ---------- */
+  function atmLoadStepSVG(step) {
+    var s = step || 3;
+    var out = '<svg class="fg-svg" viewBox="0 0 490 232" role="img" aria-label="常压塔汽液负荷分布与热平衡步' + s + '">' +
+      '<defs><marker id="pt-la" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1a5fb0"/></marker></defs>' +
+      '<rect x="0" y="0" width="490" height="232" fill="#ffffff"/>' +
+      // Column body
+      '<rect x="76" y="24" width="66" height="178" rx="22" fill="#eff6ff" stroke="#1a5fb0" stroke-width="2"/>' +
+      // Load gradient polygon inside column (wider at top, narrower at bottom without PA; flattened with PA)
+      '<polygon points="84,36 134,36 120,164 98,164" fill="#93c5fd" fill-opacity="0.45"/>' +
+      '<text x="109" y="64" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e40af">上部负荷大</text>' +
+      '<text x="109" y="138" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e40af">下部负荷小</text>' +
+      '<line x1="78" y1="158" x2="140" y2="158" stroke="#dc2626" stroke-dasharray="3 2"/>' +
+      '<text x="109" y="176" text-anchor="middle" font-size="9.2" font-weight="800" fill="#b91c1c">汽化段+汽提段</text>';
+
+    if (s >= 2) {
+      // Mid pumparound + side strippers
+      out += '<path d="M 76 108 C 36 108, 36 74, 74 74" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#pt-la)"/>' +
+        '<text x="12" y="90" font-size="9.4" font-weight="800" fill="#15803d">中段循环</text>' +
+        '<text x="12" y="103" font-size="8.6" fill="#166534">移走过剩热</text>' +
+        '<rect x="164" y="88" width="44" height="46" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>' +
+        '<text x="186" y="108" text-anchor="middle" font-size="9" font-weight="800" fill="#c2410c">侧线</text>' +
+        '<text x="186" y="121" text-anchor="middle" font-size="9" font-weight="800" fill="#c2410c">汽提塔</text>' +
+        '<line x1="142" y1="98" x2="162" y2="98" stroke="#1a5fb0" stroke-width="1.6" marker-end="url(#pt-la)"/>' +
+        '<line x1="164" y1="124" x2="144" y2="124" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#pt-la)"/>' +
+        '<text x="186" y="148" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0369a1">↑ 吹入过热蒸汽提闪点</text>';
+    }
+    if (s >= 3) {
+      out += '<rect x="232" y="18" width="244" height="196" rx="10" fill="#f8fafc" stroke="#1a5fb0" stroke-width="1.6"/>' +
+        '<text x="244" y="40" font-size="11.2" font-weight="800" fill="#1a5fb0">常压塔 4 大核心工艺与热平衡要点</text>' +
+        '<text x="244" y="64" font-size="10" fill="#1e293b">① 负荷分布：由下而上汽液负荷逐渐增大（因有</text>' +
+        '<text x="244" y="79" font-size="10" fill="#1e293b">   多个侧线抽出且塔顶集中取热）</text>' +
+        '<text x="244" y="102" font-size="10" fill="#15803d" font-weight="700">② 中段循环回流：将塔顶取热下移、使全塔负荷均匀、</text>' +
+        '<text x="244" y="117" font-size="10" fill="#15803d" font-weight="700">   取走高品位热换热原油（节能！）</text>' +
+        '<text x="244" y="140" font-size="10" fill="#1e293b">③ 塔底与侧线吹水蒸气：降低油气分压、汽提出</text>' +
+        '<text x="244" y="155" font-size="10" fill="#1e293b">   轻组分（提高闪点与初馏点！）</text>' +
+        '<text x="244" y="178" font-size="10.2" font-weight="800" fill="#b91c1c">④ 全塔热平衡：Q_进料 + Q_吹汽 = ΣQ_产品 + Q_损 + Q_R</text>' +
+        '<text x="244" y="198" font-size="9.8" fill="#475569">   中段取热先定 → 剩热由塔顶冷/循环回流取走！</text>';
+    }
+    out += '</svg>';
+    return out;
+  }
+
+  /* ---------- 3. 工艺机理与对比框图（vac_tower / corrosion / crude_class / engine_cmp） ---------- */
+  function processSVG(kind) {
+    if (kind === 'vac_tower') {
+      return '<svg class="fg-svg" viewBox="0 0 490 218" role="img" aria-label="减压塔两头细中间粗与高底座灌注头结构">' +
+        '<rect x="0" y="0" width="490" height="218" fill="#ffffff"/>' +
+        // Vacuum column silhouette
+        '<path d="M 76 26 L 106 26 L 124 66 L 124 142 L 104 174 L 78 174 L 58 142 L 58 66 Z" fill="#fffbeb" stroke="#d97706" stroke-width="2.2"/>' +
+        // 10m skirt
+        '<rect x="78" y="174" width="26" height="34" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>' +
+        '<text x="91" y="195" text-anchor="middle" font-size="9" font-weight="800" fill="#334155">10m 底座</text>' +
+        '<text x="91" y="54" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">顶细</text>' +
+        '<text x="91" y="106" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">中部最粗</text>' +
+        '<text x="91" y="122" text-anchor="middle" font-size="8.6" fill="#92400e">低阻力填料</text>' +
+        '<text x="91" y="160" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">底细</text>' +
+        '<rect x="148" y="16" width="328" height="186" rx="10" fill="#f8fafc" stroke="#d97706" stroke-width="1.6"/>' +
+        '<text x="160" y="38" font-size="11.2" font-weight="800" fill="#b45309">减压塔必考「三为什么 + 五项高真空防裂化措施」</text>' +
+        '<text x="160" y="62" font-size="10" fill="#1e293b">① 为什么中部最粗？减压下油气比容极大，需大塔径控制空塔气速</text>' +
+        '<text x="160" y="82" font-size="10" fill="#1e293b">② 为什么塔底缩细？缩短高温减压渣油停留时间（&lt;3 min）防结焦！</text>' +
+        '<text x="160" y="102" font-size="10" fill="#1e293b">③ 为什么塔顶缩细？顶部仅剩少量蒸汽和不凝气，气相负荷急剧减小</text>' +
+        '<text x="160" y="122" font-size="10" font-weight="700" fill="#1a5fb0">④ 为什么裙座高达 10 m？给高温渣油泵提供足够灌注头防止汽蚀！</text>' +
+        '<text x="160" y="146" font-size="10" font-weight="700" fill="#15803d">⑤ 提高拔出率防裂化 5 招：低炉管压降 + 规整填料降全塔 ΔP +</text>' +
+        '<text x="160" y="162" font-size="10" font-weight="700" fill="#15803d">   大尺寸转油线 + 高效多级蒸汽抽真空 + 塔底急冷油防裂化！</text>' +
+        '<text x="160" y="186" font-size="9.6" fill="#dc2626">⚠️ 切记：减压塔原则上不设侧线汽提塔（干式减压连塔底都不吹汽！）</text>' +
+        '</svg>';
+    }
+    if (kind === 'corrosion') {
+      return '<svg class="fg-svg" viewBox="0 0 490 198" role="img" aria-label="HCl-H2S-H2O低温循环腐蚀机理与一脱三注">' +
+        '<rect x="0" y="0" width="490" height="198" fill="#ffffff"/>' +
+        '<rect x="14" y="16" width="246" height="166" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>' +
+        '<text x="26" y="38" font-size="11" font-weight="800" fill="#b91c1c">塔顶低温露点区循环腐蚀（必写反应式！）</text>' +
+        '<text x="26" y="62" font-size="10" fill="#1e293b">1. 盐类水解（MgCl₂/CaCl₂ 远比 NaCl 易水解）：</text>' +
+        '<text x="26" y="79" font-size="10" font-weight="700" fill="#991b1b">   MgCl₂ + 2H₂O → Mg(OH)₂ + 2HCl↑</text>' +
+        '<text x="26" y="102" font-size="10" fill="#1e293b">2. 塔顶露点结水成盐酸，与 H₂S 恶性循环再生：</text>' +
+        '<text x="26" y="120" font-size="10.2" font-weight="800" fill="#dc2626">   Fe + 2HCl → FeCl₂ + H₂↑</text>' +
+        '<text x="26" y="138" font-size="10.2" font-weight="800" fill="#dc2626">   FeCl₂ + H₂S → FeS↓ + 2HCl (再生！)</text>' +
+        '<text x="26" y="164" font-size="9.6" fill="#7f1d1d">后果：HCl 不断再生，极少量氯离子即可造成穿孔！</text>' +
+        '<rect x="274" y="16" width="202" height="166" rx="10" fill="#ecfdf5" stroke="#15803d" stroke-width="1.8"/>' +
+        '<text x="286" y="38" font-size="11" font-weight="800" fill="#15803d">「一脱三注」防腐组合拳</text>' +
+        '<text x="286" y="66" font-size="10.2" font-weight="800" fill="#166534">一脱：原油电脱盐脱水</text>' +
+        '<text x="286" y="82" font-size="9.4" fill="#334155">从源头脱盐(&lt;3mg/L)脱除 HCl 来源</text>' +
+        '<text x="286" y="106" font-size="10.2" font-weight="800" fill="#166534">注① 脱盐后注碱 (NaOH)</text>' +
+        '<text x="286" y="122" font-size="9.4" fill="#334155">把易水解 MgCl₂/CaCl₂ 变成难水解 NaCl</text>' +
+        '<text x="286" y="144" font-size="10.2" font-weight="800" fill="#166534">注② 塔顶注氨/有机胺 + 注③ 缓蚀剂</text>' +
+        '<text x="286" y="160" font-size="9.4" fill="#334155">中和 HCl 控 pH 6~7 + 金属成膜保护</text>' +
+        '<text x="286" y="175" font-size="9.2" fill="#0369a1">（注水清洗 NH₄Cl 结晶防垢下腐蚀）</text>' +
+        '</svg>';
+    }
+    if (kind === 'crude_class') {
+      return '<svg class="fg-svg" viewBox="0 0 490 184" role="img" aria-label="原油特性因数K与含硫量分类双标尺">' +
+        '<rect x="0" y="0" width="490" height="184" fill="#ffffff"/>' +
+        '<text x="16" y="26" font-size="11.2" font-weight="800" fill="#1a5fb0">① 特性因数分类法：K = 1.216 × ∛(T_B) / d₁₅.₆¹⁵.⁶（T_B 用开尔文 K！）</text>' +
+        '<rect x="16" y="40" width="148" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>' +
+        '<text x="90" y="56" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">环烷基（芳烃多）</text>' +
+        '<text x="90" y="70" text-anchor="middle" font-size="10" fill="#b45309">K &lt; 11.5</text>' +
+        '<rect x="172" y="40" width="148" height="36" rx="6" fill="#dbeafe" stroke="#1a5fb0" stroke-width="1.6"/>' +
+        '<text x="246" y="56" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af">中间基</text>' +
+        '<text x="246" y="70" text-anchor="middle" font-size="10" fill="#1d4ed8">11.5 ≤ K ≤ 12.1</text>' +
+        '<rect x="328" y="40" width="146" height="36" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>' +
+        '<text x="401" y="56" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">石蜡基（烷烃多）</text>' +
+        '<text x="401" y="70" text-anchor="middle" font-size="10" fill="#15803d">K &gt; 12.1</text>' +
+        '<text x="16" y="106" font-size="11.2" font-weight="800" fill="#b91c1c">② 按原油含硫量分类（质量分数 %）</text>' +
+        '<rect x="16" y="118" width="148" height="36" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>' +
+        '<text x="90" y="134" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">低硫原油</text>' +
+        '<text x="90" y="148" text-anchor="middle" font-size="10" fill="#15803d">S &lt; 0.5%</text>' +
+        '<rect x="172" y="118" width="148" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>' +
+        '<text x="246" y="134" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">含硫原油</text>' +
+        '<text x="246" y="148" text-anchor="middle" font-size="10" fill="#b45309">0.5% ≤ S ≤ 2.0%</text>' +
+        '<rect x="328" y="118" width="146" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>' +
+        '<text x="401" y="134" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b91c1c">高硫原油</text>' +
+        '<text x="401" y="148" text-anchor="middle" font-size="10" fill="#dc2626">S &gt; 2.0%</text>' +
+        '<text x="16" y="174" font-size="9.6" fill="#475569">口诀：K 值「11.5 / 12.1」，烷高环低；含硫「0.5 / 2.0」；我国大庆属低硫石蜡基原油！</text>' +
+        '</svg>';
+    }
+    // engine_cmp: 汽油机 vs 柴油机对照图
+    return '<svg class="fg-svg" viewBox="0 0 490 198" role="img" aria-label="汽油机与柴油机工作原理、爆震与理想组分对照">' +
+      '<rect x="0" y="0" width="490" height="198" fill="#ffffff"/>' +
+      '<rect x="14" y="14" width="224" height="170" rx="10" fill="#eef6ff" stroke="#1a5fb0" stroke-width="1.8"/>' +
+      '<text x="126" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1a5fb0">汽油机（点燃式 · 高抗爆性）</text>' +
+      '<text x="24" y="60" font-size="10" fill="#1e293b">• 点火方式：火花塞点燃混合气（外部/进气混合）</text>' +
+      '<text x="24" y="80" font-size="10" fill="#b91c1c" font-weight="700">• 爆震原因：末端混合气在火焰前锋到达前自燃！</text>' +
+      '<text x="24" y="100" font-size="10" fill="#1e293b">• 衡量指标：辛烷值 ON（异辛烷=100, 正庚烷=0）</text>' +
+      '<text x="24" y="120" font-size="10" fill="#15803d" font-weight="800">• 理想组分：异构烷烃 + 芳烃（难自燃！）</text>' +
+      '<text x="24" y="140" font-size="10" fill="#475569">• 最差组分：正构烷烃（易自燃，ON 极低）</text>' +
+      '<text x="24" y="164" font-size="9.6" fill="#1e40af">• 牌号按研究法辛烷值 RON 划分：92# / 95# / 98#</text>' +
+      '<rect x="252" y="14" width="224" height="170" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>' +
+      '<text x="364" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">柴油机（压燃式 · 易自燃！）</text>' +
+      '<text x="262" y="60" font-size="10" fill="#1e293b">• 点火方式：高压压缩空气升温后喷油压燃</text>' +
+      '<text x="262" y="80" font-size="10" fill="#b91c1c" font-weight="700">• 爆震原因：滞燃期过长，积聚大量油同时发火！</text>' +
+      '<text x="262" y="100" font-size="10" fill="#1e293b">• 衡量指标：十六烷值 CN（正十六烷=100）</text>' +
+      '<text x="262" y="120" font-size="10" fill="#15803d" font-weight="800">• 理想组分：带少支链的正构烷烃（易自燃！）</text>' +
+      '<text x="262" y="140" font-size="10" fill="#475569">• 最差组分：多环芳烃（难自燃，CN 最低）</text>' +
+      '<text x="262" y="164" font-size="9.6" fill="#9a3412">• 牌号按凝点划分：5#, 0#, −10#, −20#, −35#</text>' +
+      '</svg>';
+  }
+
+  return {
+    cdduFlowStepSVG: cdduFlowStepSVG,
+    atmLoadStepSVG: atmLoadStepSVG,
+    processSVG: processSVG
+  };
+})();
+
+/* ==========================================================================
+   石油炼制 v11 · 零基础补课 + 避坑表 + Tier A 旗舰深度精讲数据
+   覆盖第 2~6 章 + 5 大演算器计算母题 + 必考画图/论述大题
+   ========================================================================== */
+var PT_CH_BASICS = {
+  2: {
+    title: '零基础补课：石油元素组成、馏程、密度、黏度与特性因数 K',
+    bullets: [
+      '<b>元素组成</b>：C 占 83~87%、H 占 11~14%（二者合计 96~99%）；S、N、O 及微量金属（V、Ni、Fe、Na）合计 1~4%，其中大部分非烃和金属富集在<b>减压渣油</b>中。',
+      '<b>黏度与黏温特性（必考！）</b>：同碳数下黏度排序 <b>多环芳烃/环烷 > 异构烷 > 正构烷</b>；<b>黏温特性好</b> = 黏度随温度变化小（黏度指数 <b>VI 越大越好</b>，以基准 H 油=100、L 油=0 衡量），理想润滑油组分是<b>带长侧链的少环环烷烃和异构烷烃</b>！',
+      '<b>闪点 / 燃点 / 自燃点关系</b>：对同一油品永远有 <b>闪点 < 燃点 < 自燃点</b>；油品越轻，闪点越低、但<b>自燃点反而越高</b>！',
+      '<b>密度与平均沸点换算</b>：API° = 141.5 / d₁₅.₆¹⁵.⁶ − 131.5（API° 越大油品越轻！）；混合油品密度用<b>质量分数加权调和平均</b> ρ_混 = 1 / Σ(Wᵢ/ρᵢ)！'
+    ]
+  },
+  3: {
+    title: '零基础补课：汽油机 vs 柴油机使用要求（完全相反的燃烧逻辑！）',
+    bullets: [
+      '<b>汽油馏程 4 个温度指标</b>：10% 馏出温度决定<b>冷启动性</b>（越低越好，但不能太低否则夏季气阻）；50% 决定<b>加速性与暖车性</b>；90% 与终馏点决定<b>燃烧完全度</b>（过高冲淡曲轴箱润滑油、积炭）。',
+      '<b>抗爆性完全相反</b>：汽油机怕末端自燃 → 要<b>高辛烷值 ON</b>（异构烷+芳烃好，正构烷差）；柴油机怕着火滞后 → 要<b>高十六烷值 CN</b>（正构烷烃好，多环芳烃差）！',
+      '<b>商品牌号铁律</b>：车用汽油按<b>研究法辛烷值 RON</b>（92#、95#、98#）划分；车用柴油按<b>凝点</b>（5#、0#、−10#、−20#、−35#）划分！',
+      '<b>环保限值</b>：限硫防催化转化器中毒及 SOₓ 酸雨；限苯因强致癌；限芳烃防积炭与重质排放；限烯烃防胶质与光化学烟雾。'
+    ],
+    svg: function () { return PT_GUIDE_SVGS.processSVG('engine_cmp'); },
+    cap: '汽油机与柴油机工作原理、爆震机理与理想烃类组成全面对照'
+  },
+  4: {
+    title: '零基础补课：原油分类两大方法（特性因数 K 与含硫量）',
+    bullets: [
+      '<b>特性因数分类法</b>：K = 1.216 × ∛T_B / d₁₅.₆¹⁵.⁶（T_B 为立方平均沸点 <b>K</b>）。记住分界线 <b>11.5 与 12.1</b>：K > 12.1 石蜡基，11.5~12.1 中间基，K < 11.5 环烷基！',
+      '<b>关键馏分特性分类法</b>：测第一关键馏分（250~275℃ 常压）和第二关键馏分（395~425℃ 减压）的密度，组合成 7~9 类（如石蜡基、石蜡-中间基、中间-环烷基等）。',
+      '<b>含硫量分类</b>：分界线 <b>0.5% 与 2.0%</b>：S < 0.5% 低硫原油，0.5~2.0% 含硫原油，S > 2.0% 高硫原油。',
+      '<b>加工方案三大类型</b>：燃料型、燃料-润滑油型、燃料-化工型（由原油性质 + 市场需求 + 技术经济共同决定）。'
+    ],
+    svg: function () { return PT_GUIDE_SVGS.processSVG('crude_class'); },
+    cap: '原油特性因数 K（11.5 / 12.1）与含硫量（0.5% / 2.0%）分类双标尺'
+  },
+  5: {
+    title: '零基础补课：第 5 章原油常减压蒸馏（占卷面 50 分超级核心！）',
+    bullets: [
+      '<b>电脱盐 + 初馏塔</b>：电脱盐脱除盐(<3 mg/L)与水(<0.1%)防换热器结垢和 HCl 腐蚀；初馏塔先拔出轻汽油，大幅降低常压炉热负荷、压降和常压塔上部负荷！',
+      '<b>常压塔工艺特征</b>：复合塔（多个侧线抽出）→ 全塔汽液负荷<b>上大下小</b> → 必须设 1~2 个<b>中段循环回流</b>压平负荷并回收高品位热；塔底与每条侧线都吹<b>过热蒸汽汽提</b>（降油气分压、提闪点/初馏点）。',
+      '<b>减压塔“两头细中间粗 + 10m 高底座”</b>：防高温裂化提高拔出率 → 中部最粗降空塔气速、底缩细防渣油停留结焦、顶缩细因气量小、10m 裙座防高温渣油泵汽蚀！',
+      '<b>低温循环腐蚀与「一脱三注」</b>：MgCl₂/CaCl₂ 水解产 HCl → 塔顶露点区形成 <b>HCl-H₂S-H₂O 循环再生腐蚀</b>；防腐靠电脱盐 + 注碱 + 注氨/有机胺 + 注缓蚀剂！'
+    ],
+    svg: function () { return PT_GUIDE_SVGS.cdduFlowStepSVG(5); },
+    cap: '燃料型常减压蒸馏原则流程图总览（电脱盐 → 初馏 → 常压 → 减压 → 抽真空）'
+  },
+  6: {
+    title: '零基础补课：热加工过程（自由基反应 + 延迟焦化）',
+    bullets: [
+      '<b>热加工两类基本反应</b>：① <b>裂解（断链）反应</b>：大分子变小分子，<b>强吸热</b>、分子数增加（低温高压不利、高温低压有利）；② <b>缩合（生焦）反应</b>：芳烃脱氢缩合成胶质/沥青质/石油焦，<b>放热</b>！',
+      '<b>自由基链反应三步</b>：链引发（断 C−C 键，吸热最难）→ 链传递（β-断裂生成 α-烯烃 + 小自由基）→ 链终止（自由基结合或歧化）。',
+      '<b>延迟焦化特点</b>：原料在加热炉管内高速短时升温到 ~500℃，<b>延迟到焦炭塔内才大量生焦</b>，防止炉管结焦！产物为焦化气、焦化汽油/柴油/蜡油（含大量不饱和烯烃和硫氮，须加氢精制！）与石油焦。',
+      '<b>焦化分馏塔特殊点</b>：底部设<b>人字挡板脱过热段</b>（高温油气 ~420℃ 进塔需用循环油急冷洗去夹带焦粉）、顶循环+中段循环取热、无塔底重沸器！'
+    ]
+  }
+};
+
+var PT_CH_PITFALLS = {
+  2: [
+    ['混合密度直接用质量加权平均', '错算 ρ_混 = Σ Wᵢ ρᵢ', '密度是质量/体积！质量分数必须用调和平均：ρ_混 = 1 / Σ(Wᵢ/ρᵢ)，体积分数才用加权平均！'],
+    ['自燃点与闪点变化方向记成一致', '以为轻油闪点低、自燃点也低', '刚好相反！油品越轻，闪点越低，但烃类小分子热稳定性高，自燃点反而越高！'],
+    ['黏度指数 VI 搞反好坏', '误以为 VI 越小黏温性越好', 'VI 越大（越接近 H 油 100），黏度随温度变化越小，黏温特性越好！'],
+    ['特性因数 K 用摄氏度代入', '把 T_B(℃) 直接开立方算 K', '公式 K = 1.216 ∛T_B / d₁₅.₆¹⁵.⁶ 中 T_B 必须先加 273.15 换成开尔文 K！']
+  ],
+  3: [
+    ['汽柴油爆震原因和理想组分答串', '把汽油的末端自燃答到柴油机上，或说柴油理想组分是芳烃', '汽油(点燃)怕自燃 → 要异构烷+芳烃(高ON)；柴油(压燃)怕滞燃 → 要正构烷烃(高CN)！'],
+    ['柴油牌号当成十六烷值', '把 0# 柴油当成十六烷值 0', '汽油牌号=辛烷值 RON (92/95/98)；柴油牌号=凝点 (5/0/-10/-20/-35)！'],
+    ['汽油 10% 温度答成越低越好不设下限', '漏答 10% 过低会导致夏季气阻和蒸发损耗', '答馏程指标一定要正反两面写全：10% 控启动+防气阻，50% 控加速，90%/干点控完全燃烧+防冲淡润滑油！']
+  ],
+  4: [
+    ['特性因数分界线记错', '把 12.1 / 11.5 记成 12.5 / 11.0', '牢记两个精准数：K > 12.1 石蜡基，11.5~12.1 中间基，K < 11.5 环烷基！'],
+    ['含硫量 0.5% / 2.0% 记错', '误把 1.0% 当低硫或高硫', '低硫 < 0.5%，含硫 0.5%~2.0%，高硫 > 2.0%！']
+  ],
+  5: [
+    ['画常减压流程图漏画关键设备或物流', '漏画电脱盐、初馏塔、侧线汽提塔、中段回流或减顶抽真空', '照「一格一步」检查清单核对：电脱盐→初馏塔→常压炉→常压塔(+3条侧线汽提+中段回流+底吹汽)→减压炉→减压塔(+抽真空+4条减线+减渣)！'],
+    ['常压塔热平衡漏掉吹汽焓或散热损失', '计算回流热 Q_R 时忘了加塔底/侧线吹入水蒸气带入的热量', '全塔热量平衡：Q_原油 + Q_过热蒸汽 = ΣQ_各产品 + Q_塔顶水汽 + Q_散热 + Q_总回流！'],
+    ['HCl-H₂S-H₂O 腐蚀漏写 HCl 再生反应', '只写了 Fe + 2HCl → FeCl₂ 就停笔', '必须补全第二条再生反应 FeCl₂ + H₂S → FeS↓ + 2HCl↑，点出「循环催化再生」才是满分关键！'],
+    ['减压塔画成上下一样粗或加了侧线汽提', '把减压塔画成直筒、还画了侧线汽提塔', '减压塔外形「两头细、中间粗」，底座高 10m 防汽蚀，燃料型减压塔不设侧线汽提！']
+  ],
+  6: [
+    ['裂解与缩合的吸放热记反', '误把缩合生焦记成吸热', '断键裂解 = 强吸热；芳烃脱氢缩合生焦 = 放热！'],
+    ['延迟焦化“延迟”含义答偏', '误以为是延长反应时间提高转化率', '“延迟”特指把生焦反应延迟到焦炭塔中进行，避免在加热炉管内结焦堵塞！']
+  ]
+};
+
+var PT_DEEP_GUIDES = {
+  /* === 1. 第 5 章必考画图大题：c5q10 / s08 燃料型常减压蒸馏原则流程图 === */
+  'qa:c5q10': {
+    ch: 5,
+    kicker: '石油炼制工程 · 第 5 章 · 期末必考画图大题（Q5-10 / P75–P76）',
+    title: '燃料型常减压蒸馏工艺原则流程图（一格一步手画指南）',
+    sub: '5 步从左到右画出完整“三塔两炉 + 电脱盐 + 汽提 + 抽真空”满分原则流程图',
+    chips: ['必考画图大题', '三塔两炉架构', '设备+物流全标注'],
+    oneLine: '按工艺顺序从左往右画牢「电脱盐 → 初馏塔 → 常压炉 → 常压塔(3侧线汽提+中段回流+底吹汽) → 减压炉 → 减压塔(两头细中间粗+抽真空)」六个区块，标齐设备名与全部进出物流名直接拿满分！',
+    summaryTable: [
+      ['区块 ① 预处理', '原油 → 换热 → 电脱盐 → 换热', '脱盐(<3mg/L)脱水(<0.1%)，保护下游'],
+      ['区块 ② 初馏塔', '顶：初顶气/初顶汽油；底：拔头原油', '卸掉轻组分，降常压炉压降与塔顶负荷'],
+      ['区块 ③ 常压系统', '常压炉(~365℃) → 常压塔 + 3 侧线汽提塔', '顶直馏汽油；侧线煤/轻柴/重柴；中段循环+底吹汽'],
+      ['区块 ④ 减压系统', '常压重油 → 减压炉(~400℃) → 减压塔', '外形两头细中间粗！出减一~四线蜡油 + 塔底减压渣油'],
+      ['区块 ⑤ 塔顶真空', '减压塔顶 → 多级蒸汽喷射抽真空系统', '维持塔顶残压 1~3 kPa，避免高温裂化']
+    ],
+    given: [
+      '<b>原题要求（Q5-10）</b>：绘出燃料型常减压蒸馏工艺原则流程图，注明全部设备名称和物流名称。'
+    ],
+    stepDrawTitle: '照着手画：燃料型常减压原则流程图（一格一步 5 步拿满分）',
+    stepDrawLead: '考场横着用草稿/答题纸从左到右留好 5 列位置，严格按下面 5 步画完绝不拥挤、绝不漏件：',
+    stepDraws: [
+      { n: 1, title: '最左列：画原油进料 + 换热 + 电脱盐罐', desc: '先画一条进料箭头标「原油」，进「电脱盐罐」（注明换热升温至 110~130℃ 脱盐脱水）。', svg: function () { return PT_GUIDE_SVGS.cdduFlowStepSVG(1); } },
+      { n: 2, title: '第 2 列：画「初馏塔」与顶/底物流', desc: '脱盐原油进初馏塔：塔顶引出「初顶气 / 初顶汽油」，塔底引出「拔头原油」准备进常压炉。', svg: function () { return PT_GUIDE_SVGS.cdduFlowStepSVG(2); } },
+      { n: 3, title: '第 3 列：画「常压加热炉」+「常压塔」+ 3 条侧线汽提 + 塔底吹汽', desc: '常压塔顶出「常顶汽油 + 瓦斯」，右侧由上到下画出「常一线(煤油)、常二线(轻柴油)、常三线(重柴油)」并配侧线汽提塔，塔底画虚线标「底吹过热蒸汽」！', svg: function () { return PT_GUIDE_SVGS.cdduFlowStepSVG(3); } },
+      { n: 4, title: '第 4 列：画常压重油 →「减压加热炉」→ 两头细中间粗「减压塔」', desc: '常压塔底「常压重油(AR)」经减压炉进减压塔；特意把减压塔画成<b>两头细、中间粗</b>！侧线出「减一~四线（催化裂化/加氢裂化原料）」，塔底出「减压渣油(VR)」。', svg: function () { return PT_GUIDE_SVGS.cdduFlowStepSVG(4); } },
+      { n: 5, title: '第 5 步收官：补齐「减顶抽真空系统」+「中段循环回流」箭头', desc: '减压塔顶画出「多级蒸汽喷射抽真空系统」，常压塔左侧补上「中段循环回流」闭环箭头，全图检查设备名与物流名一个不落！', svg: function () { return PT_GUIDE_SVGS.cdduFlowStepSVG(5); } }
+    ],
+    stepDrawMnemonic: '考场自查 10 字口诀：脱盐、初馏、常炉塔、汽提中段、减炉塔、真空！',
+    subQs: [
+      {
+        no: 1, title: '延伸追问：为什么燃料型常减压要设置「初馏塔」？（Q5-3 顺手拿分）', ans: '卸荷、降压、省能',
+        steps: [
+          '<b>降低常压加热炉热负荷与炉管压降</b>：先蒸出占原油 5~10% 的轻汽油和水，减少加热炉进料体积与气化率，避免炉管高流速高压降。',
+          '<b>大幅减轻常压塔上部汽液负荷</b>：减小常压塔塔径与塔顶冷凝冷却负荷，降低设备投资。',
+          '<b>稳定常压塔操作</b>：即使原油含水波动，也能在初馏塔先脱出，不冲塔！'
+        ]
+      }
+    ],
+    pgs: [75, 76]
+  },
+
+  /* === 2. 第 5 章核心计算母题：c5q9 / calc-hb 常压塔全塔热平衡与回流热/回流量 === */
+  'qa:c5q9': {
+    ch: 5,
+    kicker: '石油炼制工程 · 第 5 章 · 核心计算大题（Q5-9 · P61–P69）',
+    title: '常压塔物料平衡、全塔热平衡、回流热与回流量计算',
+    sub: '彻底理顺「总物料衡算 → 全塔热平衡求总回流热 Q_R → 扣中段取热得塔顶回流热 → 求冷/循环回流量」四步公式链',
+    chips: ['第 5 章计算母题', '书面作业', 'P62–P69 公式链'],
+    oneLine: '全塔热平衡只有一条守恒式：进塔总热（进料+吹汽）= 出塔总热（各产品+水汽+散热）+ 总回流取热 Q_R；算出 Q_R 后扣掉中段循环取热，剩下的就是塔顶回流热，除以 Δh 即得回流量！',
+    summaryTable: [
+      ['1. 全塔物料平衡', 'F + ΣS_汽 = D + ΣP_侧 + B + S_水', '先核对原油进料 = 塔顶+各侧线+塔底产品总和'],
+      ['2. 全塔热平衡求 Q_R', 'Q_R = (Q_F + Q_汽) − (ΣQ_产 + Q_顶水 + Q_损)', '注意气化段进料是气液两相：Q_F = G_汽 H_汽 + G_液 h_液'],
+      ['3. 回流热分配', 'Q_R = Q_顶回 + Q_1中 + Q_2中', '原则：满足产品分离前提下尽量多用中段取热！'],
+      ['4. 求回流量 G_R', '冷回流 G_c = Q_顶 / (H_顶 − h_c)；循环 G_p = Q_中 / Δh', '冷回流用气液焓差（含潜热）；循环回流只用显热 c_pΔt！']
+    ],
+    given: [
+      '<b>高频考法</b>：给常压塔原油处理量、进料气化率 e 与汽液焓、塔底/侧线吹汽量与焓、塔顶和各侧线及常渣产量与温度焓值、中段回流取热比例和进出口温差，求总回流热 Q_R、塔顶回流热、冷回流量或中段循环回流量！'
+    ],
+    stepDrawTitle: '常压塔负荷剖面与热平衡控制体（3 步看透）',
+    stepDraws: [
+      { n: 1, title: '理解负荷“上大下小”的原因', desc: '全塔热量集中在塔顶移走时，塔上部上升蒸汽与回流液量最大。', svg: function () { return PT_GUIDE_SVGS.atmLoadStepSVG(1); } },
+      { n: 2, title: '画中段循环回流 + 侧线汽提塔', desc: '中段抽出热油换热降温后打回上方 2~3 层板，直接带走过剩热量、削平塔顶负荷！', svg: function () { return PT_GUIDE_SVGS.atmLoadStepSVG(2); } },
+      { n: 3, title: '列全塔热平衡求 Q_R 与各级回流量', desc: 'Q_入 = Q_出 + Q_损 + Q_R；塔顶冷回流靠潜热取热（流量小），循环回流靠显热取热（流量大）。', svg: function () { return PT_GUIDE_SVGS.atmLoadStepSVG(3); } }
+    ],
+    subQs: [
+      {
+        no: 1, title: '标准 4 步解题流水线（考场直接照抄式子代入）', ans: '守恒不漏项',
+        steps: [
+          '<b>步 1 进塔总热量 Q_入</b>：进料热 Q_F = F·e·H_v + F·(1−e)·h_L（气相焓+液相焓）；再加上塔底与侧线吹入水蒸气带入热量 Q_汽 = Σ(m_汽 · H_汽)。',
+          '<b>步 2 出塔产品与散热总热量 Q_出</b>：各产品出塔热（塔顶油气按气相焓 H_D，侧线及常渣按液相焓 h_i）+ 塔顶带出水蒸气热 + 塔体散热损失 Q_损（常按进料热的 1~3% 计）。',
+          '<b>步 3 总回流取热 Q_R 与分配</b>：Q_R = Q_入 − Q_出；减去中段循环取热 Q_中，得塔顶回流取热 Q_顶 = Q_R − ΣQ_中。',
+          '<b>步 4 求回流量</b>：塔顶冷回流量 <b>G_顶冷 = Q_顶 / (H_顶汽 − h_回流液)</b>；中段循环回流量 <b>G_中 = Q_中 / (h_抽出 − h_返回)</b>（或 Q_中 / [c_p(t_出−t_返)]）。'
+        ],
+        ok: '✓ 必查两处坑：① 塔顶油气出塔是气相用大 H，侧线与常渣是液相用小 h；② 中段循环回流无相变，只算显热差，流量比冷回流大得多！'
+      }
+    ],
+    pgs: [62, 63, 64, 65, 66, 67, 68, 69, 72]
+  },
+
+  /* === 3. 减压塔工艺特征与结构：c5q5 === */
+  'qa:c5q5': {
+    ch: 5,
+    kicker: '石油炼制工程 · 第 5 章 · 核心论述大题（Q5-5 · P72, P76–77）',
+    title: '减压蒸馏塔工艺特征、“两头细中间粗”与提高拔出率防裂化措施',
+    sub: '一图牢记减压塔全部结构奇观（中部粗、底细、顶细、10m 高裙座）与 5 大降压降裂化措施',
+    chips: ['第 5 章必背大题', '两头细中间粗', '10m 防汽蚀'],
+    oneLine: '减压塔一切设计的唯一死命令就是「在 400℃ 不裂化的前提下把残压降到最低、把蜡油拔出率提到最高」，由此导出两头细中间粗、10m 底座和 5 大降压措施！',
+    summaryTable: [
+      ['外形「中部最粗」', '高真空下油气比容极大', '增大塔径降低空塔气速，防雾沫夹带'],
+      ['外形「塔底缩细」', '缩短高温减压渣油停留时间(<3 min)', '防止 380~400℃ 渣油热裂化结焦！'],
+      ['外形「塔顶缩细」', '顶部仅剩极少不凝气与水汽', '气相负荷大幅减小，减小塔径省投资'],
+      ['裙座「高达 10 m」', '高温渣油接近饱和蒸气压易汽化', '提供足够液柱静压（灌注头）防泵汽蚀！']
+    ],
+    given: ['<b>原题设问（Q5-5）</b>：(1) 简述原油减压蒸馏塔的工艺特征。(2) 减压塔为实现“避免油品分解、提高真空度以提高拔出率”而采取的措施有哪些？'],
+    inlineSvg: { fn: function () { return PT_GUIDE_SVGS.processSVG('vac_tower'); }, cap: '减压塔“两头细中间粗 + 10m 高底座”结构与防裂化五措施一览' },
+    subQs: [
+      {
+        no: 1, title: '减压塔避免油品分解、提高真空度与拔出率的 5 大核心措施', ans: '5 条采分点',
+        steps: [
+          '<b>降低加热炉与转油线压降</b>：采用低流速炉管、大管径短直转油线（甚至炉塔紧邻），降低炉出口绝对压力。',
+          '<b>采用低压降规整填料与高效喷射塔板</b>：大幅降低全塔压降 ΔP（全塔压降可降至 1~2 kPa），使气化段保持高真空！',
+          '<b>强化塔顶高效多级蒸汽抽真空系统</b>：采用二级或三级蒸汽喷射泵配表面冷凝器，维持塔顶高真空度。',
+          '<b>塔底缩径 + 打急冷油</b>：把减压渣油温度迅速降至 350~360℃ 以下并缩短停留时间，严防热裂化结焦。',
+          '<b>合理选用干式/湿式减压工艺</b>：燃料型多采用干式减压（不吹汽、真空度更高、污水量极少）！'
+        ],
+        ok: '✓ 考场先答“目的：在 <400℃ 不裂化前提下提高气化段真空度、提高拔出率”，再分条写出以上 5 点即拿满分！'
+      }
+    ],
+    pgs: [72, 76, 77]
+  },
+
+  /* === 4. 低温腐蚀机理与一脱三注：c5q8 === */
+  'qa:c5q8': {
+    ch: 5,
+    kicker: '石油炼制工程 · 第 5 章 · 必考机理大题（Q5-8）',
+    title: '原油蒸馏塔低温部位 HCl–H₂S–H₂O 型腐蚀机理与「一脱三注」',
+    sub: '必须默写出的 3 条化学反应式 + 循环再生机理 + 一脱三注各自作用',
+    chips: ['机理大题', '必写反应式', '一脱三注'],
+    oneLine: 'MgCl₂/CaCl₂ 水解产生的 HCl 在塔顶露点结水成盐酸，与 H₂S 联手发生「Fe→FeCl₂→FeS + HCl 再生」的恶性循环腐蚀；治理靠「一脱（电脱盐）+ 三注（注碱、注氨/胺、注缓蚀剂）」！',
+    summaryTable: [
+      ['盐类水解源头', 'MgCl₂ + 2H₂O → Mg(OH)₂ + 2HCl↑', 'MgCl₂、CaCl₂ 极易水解，NaCl 几乎不水解'],
+      ['循环腐蚀双式', 'Fe+2HCl→FeCl₂+H₂↑；FeCl₂+H₂S→FeS↓+2HCl↑', 'HCl 不断再生，微量氯离子也能造成剧烈腐蚀！'],
+      ['一脱三注防腐', '电脱盐 + 脱盐后注碱 + 塔顶注氨 + 注缓蚀剂', '注碱把 Mg/CaCl₂ 变成稳定 NaCl；注氨调 pH 6~7']
+    ],
+    given: ['<b>原题设问（Q5-8）</b>：(1) 说明原油蒸馏塔低温部位 HCl-H₂S-H₂O 型腐蚀机理。(2) 什么是“一脱三注”？各自作用是什么？'],
+    inlineSvg: { fn: function () { return PT_GUIDE_SVGS.processSVG('corrosion'); }, cap: 'HCl–H₂S–H₂O 低温露点循环腐蚀与「一脱三注」防腐机理' },
+    subQs: [
+      {
+        no: 1, title: '「一脱三注」四项措施与位置作用逐条拆解', ans: '4 条满分点',
+        steps: [
+          '<b>一脱（原油电脱盐脱水）</b>：在破乳剂和高压电场作用下将原油含盐降至 < 3 mg/L、含水 < 0.1%，从源头切掉 HCl 来源。',
+          '<b>一注（脱盐后注碱 NaOH）</b>：将残余易水解的 MgCl₂、CaCl₂ 转化为热稳定难水解的 NaCl，大幅抑制 HCl 生成（注意注碱不能过量防碱脆与渣油灰分超标）。',
+          '<b>二注（塔顶挥发线注氨或有机中和缓蚀剂）</b>：中和塔顶气相中的 HCl，把塔顶冷凝水 pH 精准控制在 <b>6 ~ 7</b>（不能太高否则腐蚀铜合金换热管且易结 NH₄Cl 盐垢）。',
+          '<b>三注（塔顶注成膜缓蚀剂，常配合注水）</b>：缓蚀剂在金属表面形成致密吸附保护膜隔离酸液；注水可冲走 NH₄Cl 结晶防止垢下腐蚀！'
+        ],
+        ok: '✓ 记住：写腐蚀机理必须写出 FeCl₂ + H₂S → FeS↓ + 2HCl 的循环再生反应式！'
+      }
+    ],
+    pgs: [73, 74]
+  },
+
+  /* === 5. 演算台 5 大计算母题的专属指南（calc:bp / density / mix / efv / hb） === */
+  'calc:bp': {
+    ch: 2, kicker: '石油炼制 · 大题演算台 ① · 作业题 1 精讲',
+    title: '油品五种平均沸点计算（体积 / 实分子 / 质量 / 立方 / 中平均沸点）',
+    sub: '恩氏蒸馏 10/30/50/70/90% 五点求 t_V → 查 10~90% 斜率校正求其余 4 种平均沸点',
+    chips: ['作业题 1', '五点平均法', 't_V 必背公式'],
+    oneLine: '先用恩氏五点算体积平均沸点 t_V = (t₁₀+t₃₀+t₅₀+t₇₀+t₉₀)/5 与 10~90% 斜率 S = (t₉₀−t₁₀)/80，再查温差校正图得 t_M、t_W、t_C、t_Me！',
+    summaryTable: [
+      ['体积平均沸点 t_V', 't_V = (t₁₀ + t₃₀ + t₅₀ + t₇₀ + t₉₀) / 5', '五点算术平均，最基础基准值'],
+      ['10%~90% 斜率 S', 'S = (t₉₀ − t₁₀) / 80 (℃/%)', '斜率越大馏分越宽，各平均沸点差值越大'],
+      ['大小排序自检', 't_M < t_Me < t_C < t_V < t_W', '分子量/性质用 t_Me，特性因数 K 用立方平均沸点 t_C！']
+    ],
+    given: ['<b>核心公式与用途</b>：已知恩氏蒸馏 10%、30%、50%、70%、90% 五个馏出温度，先算 t_V 与斜率 S，再求各平均沸点用于关联分子量、临界性质与特性因数 K。'],
+    subQs: [{ no: 1, title: '标准 3 步计算与自检顺序', ans: 't_M < t_Me < t_C < t_V < t_W', steps: ['算 t_V = (t₁₀+t₃₀+t₅₀+t₇₀+t₉₀)/5。', '算 10~90% 斜率 S = (t₉₀−t₁₀)/80，由 t_V 和 S 查曲线（或经验关联式）求校正值 Δt，依次得 t_M、t_W、t_C、t_Me = (t_M+t_C)/2。', '终审排序：必须严格满足 <b>实分子 t_M < 中平均 t_Me < 立方 t_C < 体积 t_V < 质量 t_W</b>！'] }],
+    pgs: [6, 7]
+  },
+  'calc:density': {
+    ch: 2, kicker: '石油炼制 · 大题演算台 ② · 作业题 2 精讲',
+    title: '油品密度温度换算（d₄²⁰ → d₁₅.₆¹⁵.⁶ → API° 链式计算）',
+    sub: '掌握我国标准密度 d₄²⁰ 与欧美标准 d₁₅.₆¹⁵.⁶ 及 API 重度的精准换算公式',
+    chips: ['作业题 2', 'API° 越大越轻', '温度系数 γ'],
+    oneLine: '先用温度修正公式从 d₄²⁰ 推到任意温度或 15.6℃（注意除 0.99904 得 d₁₅.₆¹⁵.⁶），再代入 API° = 141.5/d₁₅.₆¹⁵.⁶ − 131.5，记住 API° 越大油品越轻！',
+    summaryTable: [
+      ['温度换算式', 'd₄ᵗ = d₄²⁰ − γ (t − 20)', '温度升高体积膨胀，密度变小（注意减号！）'],
+      ['转欧美标准', 'd₁₅.₆¹⁵.⁶ = d₄¹⁵.⁶ / 0.99904 ≈ d₄²⁰ + 0.0035', '15.6℃ 即 60°F，水在 15.6℃ 密度 0.99904'],
+      ['API 重度', 'API° = 141.5 / d₁₅.₆¹⁵.⁶ − 131.5', '水(d=1.0)对应 API° = 10；轻原油 API° > 34']
+    ],
+    given: ['<b>核心换算链</b>：已知我国标准相对密度 d₄²⁰（20℃ 油密度与 4℃ 水密度之比）与温度校正系数 γ，求 d₄ᵗ、d₁₅.₆¹⁵.⁶ 及 API°。'],
+    subQs: [{ no: 1, title: '两步防错换算模板', ans: 'API° 与密度反变', steps: ['温度换算：d₄ᵗ = d₄²⁰ − γ(t − 20)，当 t = 15.6℃ 时 t−20 = −4.4 < 0，故 d₄¹⁵.⁶ 略大于 d₄²⁰！', '算 d₁₅.₆¹⁵.⁶ = d₄¹⁵.⁶ / 0.99904，再算 API° = 141.5 / d₁₅.₆¹⁵.⁶ − 131.5。', '物理自检：通常轻油 d≈0.75 时 API°≈57，原油 d≈0.85 时 API°≈35，重油 d≈0.95 时 API°≈17！'] }],
+    pgs: [47]
+  },
+  'calc:mix': {
+    ch: 2, kicker: '石油炼制 · 大题演算台 ③ · 作业题 3 精讲',
+    title: '混合油品密度计算（质量分数调和平均 vs 体积分数加权平均）',
+    sub: '永不搞混“给质量分数用倒数加权、给体积分数才直接加权”的经典考坑',
+    chips: ['作业题 3', '体积可加性', '倒数调和平均'],
+    oneLine: '理想油品混合满足体积可加（V_总 = ΣVᵢ）：题目给质量分数 Wᵢ 时必须用 ρ_混 = ΣWᵢ / Σ(Wᵢ/ρᵢ)；题目给体积分数 φᵢ 时才直接用 ρ_混 = Σ(φᵢ·ρᵢ)！',
+    summaryTable: [
+      ['已知质量分数 Wᵢ', 'ρ_混 = 1 / Σ(Wᵢ / ρᵢ)', '以 1 kg 混合油为基准，总体积 = Σ(Wᵢ/ρᵢ)'],
+      ['已知体积分数 φᵢ', 'ρ_混 = Σ(φᵢ · ρᵢ)', '以 1 m³ 混合油为基准，总质量 = Σ(φᵢ·ρᵢ)'],
+      ['结果合理范围', 'min(ρᵢ) < ρ_混 < max(ρᵢ)', '且调和平均必略小于算术平均！']
+    ],
+    given: ['<b>核心物理依据</b>：烃类油品常温混合时近似满足体积可加性（ΔV_mix ≈ 0），据此由总质量除以总体积导出混合密度公式。'],
+    subQs: [{ no: 1, title: '10 秒推导绝不背错', ans: '总质量 / 总体积', steps: ['设混合油总质量为 1，各组分质量为 W₁, W₂, …（ΣWᵢ = 1），各组分体积为 Vᵢ = Wᵢ / ρᵢ。', '总体积 V_总 = Σ(Wᵢ / ρᵢ)，故混合密度 ρ_混 = m_总 / V_总 = <b>1 / Σ(Wᵢ / ρᵢ)</b>！', '若题干给的是各组分质量 m₁, m₂，直接算 ρ_混 = (m₁+m₂) / (m₁/ρ₁ + m₂/ρ₂) 最不易错！'] }],
+    pgs: [47]
+  },
+  'calc:efv': {
+    ch: 5, kicker: '石油炼制 · 大题演算台 ④ · 课件 P60–P61 精讲',
+    title: '恩氏蒸馏曲线 → 平衡汽化（EFV）曲线换算 4 步法',
+    sub: '热裂化校正 → 10~70% 斜率换算 → 50% 锚点温差校正 → 向两端推算各点 EFV 温度',
+    chips: ['P60–P61 公式链', '先锚定 50% 点', 'EFV 斜率更缓'],
+    oneLine: '平衡汽化是全组分一次闪蒸，故 EFV 曲线比恩氏蒸馏曲线更平缓（斜率更小）：先找 50% 基准点 t_EFV,50，再按换算后的小斜率向 0%、10%、30%、70%、90%、100% 两端展开！',
+    summaryTable: [
+      ['步 1 热裂化校正', '恩氏 70%/90% 温度 > 300℃ 需作热裂化校正', '常压恩氏高温易裂化使读数偏低'],
+      ['步 2 50% 锚点', '由恩氏 t₅₀ 与斜率查 Δt₅₀ 得 t_EFV,50', 'EFV 50% 点通常略低于恩氏 50% 点'],
+      ['步 3 斜率与两端推算', 'EFV 10~70% 斜率显著小于恩氏斜率', '初沸点 EFV 高于恩氏，终沸点 EFV 低于恩氏！']
+    ],
+    given: ['<b>工程意义</b>：实验室易测恩氏蒸馏曲线，但设计常减压汽化段需要平衡汽化（EFV）曲线，故必须掌握 4 步换算逻辑。'],
+    subQs: [{ no: 1, title: '常考定性规律自检（选择题高频！）', ans: 'EFV 更平缓', steps: ['对比两条曲线：EFV 曲线的 0%（泡点）比恩氏初馏点<b>高</b>，EFV 100%（露点）比恩氏干点<b>低</b>！', '两条曲线一般在 30%~50% 馏出附近相交；EFV 沸程明显比恩氏馏程窄！'] }],
+    pgs: [60, 61]
+  }
+};
+PT_DEEP_GUIDES['qz:s08'] = PT_DEEP_GUIDES['qa:c5q10'];
+PT_DEEP_GUIDES['calc:hb'] = PT_DEEP_GUIDES['qa:c5q9'];
+PT_DEEP_GUIDES['qz:s09'] = PT_DEEP_GUIDES['qa:c5q9'];
+PT_DEEP_GUIDES['qz:s07'] = PT_DEEP_GUIDES['qa:c5q5'];
+
+/* ==========================================================================
+   石油炼制 v11 · 全景精讲渲染引擎（FullGuide Overlay + Lightbox + Hybrid Builder）
+   全面覆盖：38 道官方思考题(PETRO_DATA.qa) + 51 道自测题(PETRO_DATA.quiz) +
+            5 大计算演算台母题(calc:bp/density/mix/efv/hb)
+   ========================================================================== */
+(function () {
+  var FG_STATE = { open: false, key: '', savedScrollY: 0 };
+
+  function escH(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; });
+  }
+  function stripRaw(s) {
+    return String(s == null ? '' : s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function pgImgPath(pg) {
+    var n = Math.max(1, Math.min(80, parseInt(pg, 10) || 1));
+    return 'assets/pdf/p' + (n < 10 ? '0' + n : String(n)) + '.webp';
+  }
+  function pgCaption(pg) {
+    var n = Math.max(1, Math.min(80, parseInt(pg, 10) || 1));
+    var m = (window.PETRO_PAGE_META && window.PETRO_PAGE_META[n - 1]) || null;
+    return '课件 P' + n + (m && m.t ? (' · ' + m.t) : '');
+  }
+  function splitBodyBlocks(body) {
+    var s = String(body || '').trim();
+    if (!s) return [];
+    // If HTML has <li> or <p>, split cleanly; else split by newlines
+    if (/<li[\s>]/i.test(s)) {
+      var items = [];
+      s.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, function (_, inner) {
+        if (inner.trim()) items.push(inner.trim());
+      });
+      if (items.length) return items;
+    }
+    if (/<p[\s>]/i.test(s)) {
+      var ps = [];
+      s.replace(/<p[^>]*>([\s\S]*?)<\/p>/gi, function (_, inner) {
+        if (inner.trim()) ps.push(inner.trim());
+      });
+      if (ps.length) return ps;
+    }
+    return s.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+
+  function chooseDiagramSpec(ch, txt) {
+    var t = stripRaw(txt || '');
+    if (ch === 5) {
+      if (/流程图|初馏塔|常减压/.test(t)) return { mode: 'steps', ref: 'qa:c5q10' };
+      if (/腐蚀|一脱三注|电脱盐|HCl|含盐/.test(t)) return { mode: 'svg', fn: function () { return PT_GUIDE_SVGS.processSVG('corrosion'); }, cap: 'HCl–H₂S–H₂O 低温循环腐蚀机理与「一脱三注」防腐组合拳' };
+      if (/减压塔|减压蒸馏|两头细|灌注头|汽蚀|拔出率/.test(t)) return { mode: 'svg', fn: function () { return PT_GUIDE_SVGS.processSVG('vac_tower'); }, cap: '减压塔「两头细中间粗 + 10m 底座」结构与 5 大防裂化措施' };
+      if (/负荷|回流|汽提|水蒸气|热平衡|常压塔/.test(t)) return { mode: 'svg', fn: function () { return PT_GUIDE_SVGS.atmLoadStepSVG(3); }, cap: '常压塔汽液负荷剖面、中段循环回流、侧线汽提与全塔热平衡' };
+    }
+    if (ch === 4 || (ch === 2 && /特性因数|含硫量|大庆|孤岛|分类/.test(t))) {
+      return { mode: 'svg', fn: function () { return PT_GUIDE_SVGS.processSVG('crude_class'); }, cap: '原油特性因数 K（11.5 / 12.1）与含硫量（0.5% / 2.0%）分类双标尺' };
+    }
+    if (ch === 3 && /汽油机|柴油机|爆震|辛烷值|十六烷值|理想组分|牌号/.test(t)) {
+      return { mode: 'svg', fn: function () { return PT_GUIDE_SVGS.processSVG('engine_cmp'); }, cap: '汽油机（点燃）与柴油机（压燃）爆震机理及理想烃类组成对照' };
+    }
+    return null;
+  }
+
+  function attachDiagram(spec, diag) {
+    if (!diag) return;
+    if (diag.mode === 'steps' && PT_DEEP_GUIDES[diag.ref]) {
+      var refG = PT_DEEP_GUIDES[diag.ref];
+      spec.stepDrawTitle = refG.stepDrawTitle;
+      spec.stepDrawLead = refG.stepDrawLead;
+      spec.stepDraws = refG.stepDraws;
+      spec.stepDrawMnemonic = refG.stepDrawMnemonic;
+    } else if (diag.mode === 'svg' && diag.fn) {
+      spec.inlineSvg = { fn: diag.fn, cap: diag.cap };
+    }
+  }
+
+  function defaultPgsForCh(ch) {
+    var m = { 2: [2, 8, 10], 3: [21, 26, 33], 4: [47, 48, 50], 5: [69, 71, 75, 76], 6: [] };
+    return m[ch] || [];
+  }
+
+  function buildFullGuideSpec(key) {
+    if (PT_DEEP_GUIDES[key]) {
+      var base = Object.assign({}, PT_DEEP_GUIDES[key]);
+      base.key = key;
+      base.isTierA = true;
+      return base;
+    }
+    var D = window.PETRO_DATA || { qa: [], quiz: [] };
+    var parts = key.split(':');
+    var kind = parts[0], id = parts[1];
+
+    // 1. Official Thinking Questions (qa:<id>) — ALL 38 items!
+    if (kind === 'qa') {
+      var q = (D.qa || []).find(function (x) { return x.id === id; });
+      if (!q) return null;
+      var ch = q.ch || 5;
+      var blocks = splitBodyBlocks(q.body);
+      var diag = chooseDiagramSpec(ch, q.q + ' ' + q.essence);
+      var pgs = (Array.isArray(q.pgs) && q.pgs.length) ? q.pgs : defaultPgsForCh(ch);
+      var specQa = {
+        key: key, ch: ch,
+        kicker: '石油炼制工程 · 第 ' + ch + ' 章 · 官方思考题 Q' + ch + '-' + q.no,
+        title: q.q,
+        sub: '一句话本质记忆 + 逐条采分点全解 + 避坑表 + 80 页手写批注课件原图',
+        chips: ['Q' + ch + '-' + q.no, '第 ' + ch + ' 章'].concat((q.tags || []).indexOf('hw') >= 0 ? ['书面作业必考'] : ['重点思考题']),
+        oneLine: q.essence || stripRaw(blocks[0] || '先亮出核心机理/结论，再按序号分点展开关键词。'),
+        summaryTable: blocks.slice(0, 6).map(function (b, i) {
+          var clean = stripRaw(b);
+          var sep = clean.indexOf('：');
+          return ['要点 ' + (i + 1), sep > 0 && sep < 22 ? clean.slice(0, sep) : ('采分点 ' + (i + 1)), sep > 0 && sep < 22 ? clean.slice(sep + 1).slice(0, 74) : clean.slice(0, 74)];
+        }),
+        given: ['<b>原题完整设问</b>：' + escH(q.q)],
+        subQs: [{
+          no: 1, title: '标准全解与采分要点逐条精讲', ans: '共 ' + Math.max(1, blocks.length) + ' 条要点',
+          steps: blocks.length ? blocks : [q.body || ''],
+          ok: q.essence ? ('⚡ 考场必背一句话本质：' + escH(q.essence)) : '✓ 考场先写总纲结论，再分 ①②③ 列出加粗专业术语稳拿满分！'
+        }],
+        pgs: pgs
+      };
+      attachDiagram(specQa, diag);
+      return specQa;
+    }
+
+    // 2. Self-test Quiz Bank (qz:<id>) — ALL 51 items!
+    if (kind === 'qz') {
+      var z = (D.quiz || []).find(function (x) { return x.id === id; });
+      if (!z) return null;
+      var chZ = z.ch || 5;
+      var refQa = z.ref ? (D.qa || []).find(function (x) { return x.id === z.ref; }) : null;
+      var pgsZ = (refQa && Array.isArray(refQa.pgs) && refQa.pgs.length) ? refQa.pgs : defaultPgsForCh(chZ);
+      var diagZ = chooseDiagramSpec(chZ, z.q + ' ' + (z.exp || '') + ' ' + (refQa ? refQa.q : ''));
+      var tLabel = z.type === 'mc' ? '选择题' : (z.type === 'fill' ? '填空题' : '简答题');
+      var chips = ['第 ' + chZ + ' 章', tLabel];
+      if (refQa) chips.push('对应 Q' + refQa.ch + '-' + refQa.no);
+      var oneLine = '', summaryTable = [], subQs = [];
+
+      if (z.type === 'mc') {
+        var L = 'ABCD'[z.ans] || 'A';
+        var rightTxt = (z.opts || [])[z.ans] || '';
+        chips.push('正确答案：' + L);
+        oneLine = z.exp || ('抓住核心判据直接锁定 ' + L + '：' + rightTxt);
+        summaryTable.push(['正确答案', L + '. ' + rightTxt, 'A/B/C/D 逐项排错见下方']);
+        subQs.push({
+          no: 1, title: 'A / B / C / D 逐项排错分析', ans: '选 ' + L,
+          steps: (z.opts || []).map(function (o, i) {
+            var isOk = i === z.ans;
+            var chL = 'ABCD'[i];
+            return (isOk ? '<span class="fg-opt-ok">✓ 正确项 ' + chL + '</span>：' : '<span class="fg-opt-bad">✗ 干扰项 ' + chL + '</span>：') + escH(o);
+          }),
+          ok: z.exp ? ('✓ 权威解析：' + escH(z.exp)) : ('✓ 正确答案：' + L + '. ' + escH(rightTxt))
+        });
+      } else if (z.type === 'fill') {
+        var ansTxt = Array.isArray(z.ans) ? z.ans.join(' / ') : String(z.ans || '');
+        chips.push('标准答案：' + ansTxt);
+        oneLine = z.exp || ('精准记住关键数值/术语：' + ansTxt);
+        summaryTable.push(['填空答案', ansTxt, '注意分界数值与专业术语准确无误']);
+        subQs.push({
+          no: 1, title: '答案核对与原理解析', ans: ansTxt,
+          steps: [escH(z.exp || '结合对应章节核心定义与分界标准直接作答。')],
+          formula: '标准参考答案：<b>' + escH(ansTxt) + '</b>'
+        });
+      } else {
+        var keys = Array.isArray(z.keys) ? z.keys : [];
+        chips.push('共 ' + keys.length + ' 条采分点');
+        oneLine = (refQa && refQa.essence) || z.exp || '按下方编号采分点逐条默写，关键词不漏即满分。';
+        summaryTable = keys.map(function (k, i) { return ['采分点 ' + (i + 1), k.slice(0, 26) + (k.length > 26 ? '…' : ''), k]; });
+        subQs.push({
+          no: 1, title: '满分采分要点逐条精讲', ans: keys.length + ' 条采分点',
+          steps: keys.map(function (k) { return escH(k); }),
+          ok: z.exp ? ('✓ 解析提示：' + escH(z.exp)) : '✓ 对照每一条关键词默写一遍，考场直接按点得分！'
+        });
+      }
+      if (refQa && refQa.essence) {
+        subQs.push({
+          no: subQs.length + 1, title: '母题直通：对应官方思考题 Q' + refQa.ch + '-' + refQa.no + ' 核心本质', ans: '母题关联',
+          steps: ['<b>关联思考题</b>：' + escH(refQa.q), '<b>一句话本质</b>：' + escH(refQa.essence)]
+        });
+      }
+
+      var specQz = {
+        key: key, ch: chZ,
+        kicker: '石油炼制工程 · 第 ' + chZ + ' 章 · 专项自测 ' + tLabel,
+        title: z.q.slice(0, 68) + (z.q.length > 68 ? '…' : ''),
+        sub: '零基础全景精讲 · 速览思路 + 可展开补课 + 分步解析 + 避坑表 + 手写批注原图',
+        chips: chips,
+        oneLine: oneLine,
+        summaryTable: summaryTable,
+        given: ['<b>原题完整题干</b>：' + escH(z.q)],
+        subQs: subQs,
+        pgs: pgsZ
+      };
+      attachDiagram(specQz, diagZ);
+      return specQz;
+    }
+
+    return null;
+  }
+
+  function renderFullGuideHTML(spec) {
+    var ch = spec.ch || 5;
+    var basics = PT_CH_BASICS[ch] || PT_CH_BASICS[5];
+    var pitfalls = PT_CH_PITFALLS[ch] || PT_CH_PITFALLS[5];
+    var pgs = Array.isArray(spec.pgs) ? spec.pgs.filter(function (p) { return p >= 1 && p <= 80; }) : [];
+
+    var toc = [
+      ['#fg-s-su', '速览答案'],
+      ['#fg-s-bu', '零基础补课'],
+      ['#fg-s-ti', '原题已知']
+    ];
+    if (spec.stepDraws && spec.stepDraws.length) toc.push(['#fg-s-steps', '一格一步画图']);
+    toc.push(['#fg-s-sol', '分步精讲']);
+    toc.push(['#fg-s-keng', '易错避坑']);
+    if (pgs.length) toc.push(['#fg-s-src', '课件原图']);
+
+    var srcHtml = '';
+    if (pgs.length) {
+      srcHtml = '<div class="fg-srcbox"><div class="fg-srchead"><span class="fg-fid">原页出处</span><b>老师手写批注课件原图（共 ' + pgs.length + ' 页，点图全屏放大）</b></div>' +
+        '<div class="fg-thumbs">' + pgs.map(function (pg) {
+          var p = pgImgPath(pg);
+          var cap = pgCaption(pg);
+          return '<button type="button" class="fg-th" data-fg-lb="' + escH(p) + '" data-fg-cap="' + escH(cap) + '">' +
+            '<img loading="lazy" decoding="async" src="' + escH(p) + '" alt="课件 P' + pg + '">' +
+            '<span class="fg-tc">课件 P' + pg + '</span></button>';
+        }).join('') + '</div></div>';
+    }
+
+    return '' +
+      '<div class="fg-topbar">' +
+        '<button type="button" class="fg-tbtn" data-fg-close="1">← 返回原题</button>' +
+        '<span class="fg-top-title">石油炼制 · 全景精讲</span>' +
+        '<div style="display:flex;gap:6px;align-items:center">' +
+          '<button type="button" class="fg-tbtn ghost" data-fg-copy="' + escH(spec.key) + '">🔗 复制链接</button>' +
+          '<button type="button" class="fg-tbtn icon" data-fg-close="1" aria-label="关闭">✕</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="fg-wrap">' +
+        '<header class="fg-hero">' +
+          '<div class="fg-kicker">' + escH(spec.kicker) + '</div>' +
+          '<h1>' + escH(spec.title) + '</h1>' +
+          '<p class="fg-sub">' + escH(spec.sub) + '</p>' +
+          '<div class="fg-chips">' + (spec.chips || []).map(function (c) { return '<span class="fg-chip">' + escH(c) + '</span>'; }).join('') + '</div>' +
+        '</header>' +
+        '<nav class="fg-toc" aria-label="精讲导航">' +
+          toc.map(function (it) { return '<button type="button" class="fg-toc-btn" data-fg-scroll="' + it[0] + '">' + escH(it[1]) + '</button>'; }).join('') +
+        '</nav>' +
+        '<section class="fg-card" id="fg-s-su">' +
+          '<h2><span class="fg-no">速</span><span>答案速览 &amp; 一句话思路</span></h2>' +
+          '<p class="fg-lead"><b>一句话思路：</b>' + escH(spec.oneLine || '') + '</p>' +
+          ((spec.summaryTable && spec.summaryTable.length) ? (
+            '<div class="fg-tblwrap"><table class="fg-tbl"><thead><tr><th>项 / 问</th><th>核心结论 / 公式</th><th>一句依据</th></tr></thead><tbody>' +
+            spec.summaryTable.map(function (r) {
+              return '<tr><td><b>' + escH(r[0]) + '</b></td><td>' + escH(r[1]) + '</td><td>' + escH(r[2]) + '</td></tr>';
+            }).join('') +
+            '</tbody></table></div>'
+          ) : '') +
+        '</section>' +
+        '<section class="fg-card fg-bu-card" id="fg-s-bu">' +
+          '<details class="fg-bu-fold">' +
+            '<summary class="fg-bu-sum">' +
+              '<span style="display:flex;align-items:center;gap:9px;min-width:0"><span class="fg-no alt">补</span><b>' + escH(basics.title) + '</b></span>' +
+              '<span class="fg-bu-cta">点击展开补课 ▾</span>' +
+            '</summary>' +
+            '<div class="fg-bu-body">' +
+              '<ul class="fg-bl">' + basics.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul>' +
+              (basics.svg ? '<figure class="fg-fig">' + basics.svg() + '<figcaption class="fg-cap">' + escH(basics.cap || '') + '</figcaption></figure>' : '') +
+            '</div>' +
+          '</details>' +
+        '</section>' +
+        '<section class="fg-card" id="fg-s-ti">' +
+          '<h2><span class="fg-no">题</span><span>原题 · 设问与已知拆解</span></h2>' +
+          '<ul class="fg-given">' + (spec.given || []).map(function (g) { return '<li>' + g + '</li>'; }).join('') + '</ul>' +
+          (spec.inlineSvg ? '<figure class="fg-fig">' + spec.inlineSvg.fn() + '<figcaption class="fg-cap">' + escH(spec.inlineSvg.cap || '') + '</figcaption></figure>' : '') +
+        '</section>' +
+        ((spec.stepDraws && spec.stepDraws.length) ? (
+          '<section class="fg-card" id="fg-s-steps">' +
+            '<h2><span class="fg-no">线</span><span>' + escH(spec.stepDrawTitle || '照着手画：一格一步') + '</span></h2>' +
+            (spec.stepDrawLead ? '<p class="fg-lead">' + spec.stepDrawLead + '</p>' : '') +
+            '<div class="fg-stpw">' + spec.stepDraws.map(function (sd) {
+              return '<div class="fg-stpc">' +
+                '<div class="fg-stph"><span class="fg-stpn">' + sd.n + '</span><b>' + escH(sd.title) + '</b></div>' +
+                '<p class="fg-stpt">' + sd.desc + '</p>' +
+                '<div class="fg-svgbox">' + sd.svg() + '</div>' +
+              '</div>';
+            }).join('') + '</div>' +
+            (spec.stepDrawMnemonic ? '<div class="fg-note" style="margin-top:12px"><b>' + escH(spec.stepDrawMnemonic) + '</b></div>' : '') +
+          '</section>'
+        ) : '') +
+        '<div id="fg-s-sol">' + (spec.subQs || []).map(function (sq) {
+          return '<section class="fg-qcard">' +
+            '<h2><span class="fg-no">' + sq.no + '</span><span class="fg-tt">' + escH(sq.title) + '</span>' + (sq.ans ? '<span class="fg-ans">' + escH(sq.ans) + '</span>' : '') + '</h2>' +
+            '<ol class="fg-steps">' + (sq.steps || []).map(function (s, idx) {
+              return '<li class="fg-step"><span class="fg-sn">' + (idx + 1) + '</span><div>' + s + '</div></li>';
+            }).join('') + '</ol>' +
+            (sq.formula ? '<div class="fg-formula">' + sq.formula + '</div>' : '') +
+            (sq.ok ? '<div class="fg-ok">' + sq.ok + '</div>' : '') +
+            (sq.tip ? '<div class="fg-tip"><b>提示 / 速记：</b>' + sq.tip + '</div>' : '') +
+          '</section>';
+        }).join('') + '</div>' +
+        '<section class="fg-card" id="fg-s-keng">' +
+          '<h2><span class="fg-no warn">坑</span><span>易错点：考场最容易丢分的地方</span></h2>' +
+          '<div class="fg-tblwrap"><table class="fg-tbl"><thead><tr><th>#</th><th>易错点</th><th>错在哪</th><th>正确做法</th></tr></thead><tbody>' +
+            pitfalls.map(function (r, idx) {
+              return '<tr><td><b>' + (idx + 1) + '</b></td><td><b>' + escH(r[0]) + '</b></td><td>' + escH(r[1]) + '</td><td>' + escH(r[2]) + '</td></tr>';
+            }).join('') +
+          '</tbody></table></div>' +
+        '</section>' +
+        (srcHtml ? (
+          '<section class="fg-card" id="fg-s-src">' +
+            '<h2><span class="fg-no">源</span><span>老师手写批注课件原页（点图全屏放大）</span></h2>' +
+            srcHtml +
+          '</section>'
+        ) : '') +
+        '<footer class="fg-foot">' +
+          '<span>石油炼制工程期末复习工作台 · 零基础全景精讲视图</span>' +
+          '<button type="button" class="fg-tbtn" data-fg-close="1">← 返回题库继续刷题</button>' +
+        '</footer>' +
+      '</div>';
+  }
+
+  function ensureOverlayDOM() {
+    var ov = document.getElementById('fgOverlay');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'fgOverlay';
+      ov.className = 'fg-overlay';
+      ov.setAttribute('role', 'dialog');
+      ov.setAttribute('aria-modal', 'true');
+      document.body.appendChild(ov);
+    }
+    var lb = document.getElementById('fgLightbox');
+    if (!lb) {
+      lb = document.createElement('div');
+      lb.id = 'fgLightbox';
+      lb.className = 'fg-lb';
+      lb.innerHTML = '<div class="fg-lb-top"><span>课件原图 · 整页大图（点图片或空白处关闭）</span><button type="button" class="fg-lbx" data-fg-lb-close="1" aria-label="关闭大图">✕</button></div>' +
+        '<img id="fgLbImg" src="" alt="课件原图">' +
+        '<div class="fg-lb-cap" id="fgLbCap"></div>';
+      document.body.appendChild(lb);
+    }
+    return { ov: ov, lb: lb };
+  }
+
+  function openFullGuide(key) {
+    var spec = buildFullGuideSpec(key);
+    if (!spec) return;
+    var dom = ensureOverlayDOM();
+    if (!FG_STATE.open) {
+      FG_STATE.savedScrollY = window.scrollY || 0;
+      document.body.classList.add('fg-lock');
+    }
+    FG_STATE.open = true;
+    FG_STATE.key = key;
+    dom.ov.innerHTML = renderFullGuideHTML(spec);
+    dom.ov.classList.add('open');
+    dom.ov.scrollTop = 0;
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('guide', key);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+
+  function closeFullGuide() {
+    var ov = document.getElementById('fgOverlay');
+    var lb = document.getElementById('fgLightbox');
+    if (lb) lb.classList.remove('open');
+    if (ov) ov.classList.remove('open');
+    document.body.classList.remove('fg-lock');
+    var y = FG_STATE.savedScrollY;
+    FG_STATE.open = false;
+    FG_STATE.key = '';
+    try {
+      var u = new URL(location.href);
+      if (u.searchParams.has('guide')) {
+        u.searchParams.delete('guide');
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      }
+    } catch (e) {}
+    window.scrollTo(0, y);
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var og = t.closest('[data-open-guide]');
+    if (og) {
+      e.preventDefault();
+      e.stopPropagation();
+      openFullGuide(og.getAttribute('data-open-guide'));
+      return;
+    }
+    if (t.closest('[data-fg-close]')) { closeFullGuide(); return; }
+    var sc = t.closest('[data-fg-scroll]');
+    if (sc) {
+      var targetId = sc.getAttribute('data-fg-scroll').replace(/^#/, '');
+      var ov = document.getElementById('fgOverlay');
+      var el = ov && ov.querySelector('#' + targetId);
+      if (el && ov) {
+        if (targetId === 'fg-s-bu') {
+          var det = el.querySelector('details.fg-bu-fold');
+          if (det) det.open = true;
+        }
+        ov.scrollTo({ top: Math.max(0, el.offsetTop - 58), behavior: 'smooth' });
+      }
+      return;
+    }
+    var cp = t.closest('[data-fg-copy]');
+    if (cp) {
+      var gk = cp.getAttribute('data-fg-copy');
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set('guide', gk);
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u.toString());
+        var oldTxt = cp.textContent;
+        cp.textContent = '✓ 已复制';
+        setTimeout(function () { cp.textContent = oldTxt; }, 1400);
+      } catch (err) {}
+      return;
+    }
+    var lbt = t.closest('[data-fg-lb]');
+    if (lbt) {
+      var dom = ensureOverlayDOM();
+      var img = document.getElementById('fgLbImg');
+      var cap = document.getElementById('fgLbCap');
+      if (img) img.src = lbt.getAttribute('data-fg-lb');
+      if (cap) cap.textContent = lbt.getAttribute('data-fg-cap') || '课件原图';
+      dom.lb.classList.add('open');
+      return;
+    }
+    var lb = document.getElementById('fgLightbox');
+    if (lb && lb.classList.contains('open') && (t.closest('[data-fg-lb-close]') || t === lb || t.id === 'fgLbImg')) {
+      lb.classList.remove('open');
+      return;
+    }
+  }, true);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var lb = document.getElementById('fgLightbox');
+    if (lb && lb.classList.contains('open')) { lb.classList.remove('open'); return; }
+    if (FG_STATE.open) closeFullGuide();
+  });
+
+  window.openFullGuide = openFullGuide;
+  window.closeFullGuide = closeFullGuide;
+
+  setTimeout(function () {
+    try {
+      var g = new URLSearchParams(location.search).get('guide');
+      if (g) openFullGuide(g);
+    } catch (e) {}
+  }, 180);
+})();
+
+</script>
 </body>
 </html>
