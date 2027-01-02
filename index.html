@@ -2342,6 +2342,30 @@ body.fg-lock{overflow:hidden!important}
 [data-theme="dark"] .fg-ans{background:#0d291e;color:#86efac;border-color:#166534}
 [data-theme="dark"] .fg-bu-sum:hover{background:#18283b}
 </style>
+<style id="v12-petro-calm-style">
+/* Calm editorial reading layout — aligned with 4-subject suite */
+#view-home{max-width:1080px;margin:0 auto}
+#view-qa,#view-quiz{max-width:980px;margin:0 auto}
+#view-ch2,#view-ch3,#view-ch4,#view-ch5,#view-ch6,#view-calc{max-width:1120px;margin:0 auto}
+.page{line-height:1.74}
+.card,.hero-card{padding:20px 24px;border-radius:12px}
+.page-head{margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line2)}
+.fact-chips .chip{opacity:.9;font-size:12px;padding:3px 9px}
+#view-qa .qa-toolbar{padding:11px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--card);margin-bottom:18px;gap:7px}
+#view-qa .qitem{margin-bottom:12px;border-radius:12px}
+#view-qa .qhead{padding:14px 18px}
+#view-qa .qbody{padding:14px 20px 18px;line-height:1.8}
+#view-qa .ch-sec-hdr{margin:28px 0 12px;padding:0 0 8px;background:transparent;border:none;border-bottom:2px solid var(--line);border-radius:0}
+#view-quiz .qz-card{padding:20px 24px;margin-bottom:16px;border-radius:12px}
+.petro-fold{margin-top:20px;border:1px solid var(--line2);border-radius:12px;background:var(--card);overflow:hidden}
+.petro-fold > summary{cursor:pointer;list-style:none;padding:14px 20px;font-size:15px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.petro-fold > summary::-webkit-details-marker{display:none}
+.petro-fold-body{padding:14px 20px 20px;border-top:1px solid var(--line2)}
+@media (max-width:720px){
+  .card,.hero-card,#view-quiz .qz-card{padding:15px 15px}
+  #view-qa .qhead{padding:12px 14px}
+}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -2370,7 +2394,7 @@ body.fg-lock{overflow:hidden!important}
         <div class="suite-menu" id="suiteMenu" role="menu">
           <div class="suite-head">四科期末工作台一键互切</div>
           <a href="https://dook683a.github.io/huagong-relixue-orzw70/"><span>🔥 化工热力学</span><em>闭卷 120m</em></a>
-          <a href="https://dook683a.github.io/huagong-fenli-2notfv/"><span>⚗️ 化工分离过程</span><em>24+52+24</em></a>
+          <a href="https://dook683a.github.io/huagong-fenli-2notfv/"><span>⚗️ 化工分离过程</span><em>唯一大纲5合1</em></a>
           <a href="https://dook683a.github.io/shiyou-lianzhi-wdlb5e/" class="cur"><span>🛢️ 石油炼制工程</span><em>当前</em></a>
           <a href="https://dook683a.github.io/huagong-yuanli-fpokn2/"><span>🏗️ 化工原理（下）</span><em>塔图式联动</em></a>
         </div>
@@ -2448,15 +2472,15 @@ body.fg-lock{overflow:hidden!important}
 <div class="sec-title"><h2>五章直达入口</h2><span class="hint">每章按“交互实验台 → 知识精讲 → 手写重点 → 思考题跳转”组织</span></div>
 <div class="grid g3" id="homeChCards"></div>
 
-<div class="card mt16 prep-card" id="homePrepCard">
+<div class="card mt16 prep-card collapsed" id="homePrepCard">
   <div class="prep-head">
-    <h2>考前必背与复习路线 <span class="h-note">点高频结论直达对应思考题</span></h2>
+    <h2>考前必背与复习路线 <span class="h-note">10 条高频结论 · 三轮复习路线（点击展开）</span></h2>
     <div class="prep-controls">
       <div class="seg" id="homePrepTabs" role="tablist" aria-label="考前高频结论与三轮复习路线切换">
         <button type="button" class="on" role="tab" aria-selected="true" data-prep="must">10 条高频结论</button>
         <button type="button" role="tab" aria-selected="false" data-prep="route">三轮复习路线（约 5 天）</button>
       </div>
-      <button type="button" class="btn ghost sm" id="homePrepToggle" aria-expanded="true">收起</button>
+      <button type="button" class="btn ghost sm" id="homePrepToggle" aria-expanded="false">展开</button>
     </div>
   </div>
   <div class="prep-panel active" id="homeMustPanel" data-prep-panel="must" role="tabpanel">
@@ -2497,22 +2521,26 @@ body.fg-lock{overflow:hidden!important}
   </div>
 </div>
 
-<div class="sec-title"><h2>手写批注与重点速览</h2><span class="hint">全部来自 80 页课件照片上的红笔字迹；点页码直接看原图</span></div>
-<div class="grid g2">
-  <div class="card"><h2>17 处手写标注 <span class="h-note">按课件页码排序</span></h2><ul class="hwlist" id="homeHwList"></ul></div>
-  <div class="grid" style="align-content:start">
-    <div class="card"><h2>资料口径与缺口</h2><div id="homeGaps"></div></div>
-    <div class="card"><h2>怎么用这座工作台</h2>
-      <ol style="margin:0 0 0 18px;padding:0;font-size:13.4px">
-        <li><b>先框架</b>：<a href="#map">思维导图</a> 切到“全部”看 5 章骨架，再逐章展开。</li>
-        <li><b>再理解</b>：每章的<b>交互实验台</b>（四冲程、塔负荷、减压塔解剖）先把“为什么”演一遍。</li>
-        <li><b>背答案</b>：<a href="#qa">思考题全解</a> 勾选“只看手写重点”，先自己说一遍再展开对照。</li>
-        <li><b>练计算</b>：<a href="#calc">大题演算</a> 改参数反复算；<a href="#quiz">自测</a> 错题自动进错题本。</li>
-        <li><b>回原图</b>：任何 <span class="pg">P69</span> 小标签都能打开右侧原图抽屉，不遮挡当前阅读位置。</li>
-      </ol>
+<details class="petro-fold">
+  <summary><span>📌 展开：17 处课件红笔手写标注、资料口径缺口与使用指南</span><span class="small muted">展开查看 ▾</span></summary>
+  <div class="petro-fold-body">
+    <div class="grid g2">
+      <div class="card" style="box-shadow:none;border-color:var(--line2)"><h2>17 处手写标注 <span class="h-note">按课件页码排序 · 点页码看原图</span></h2><ul class="hwlist" id="homeHwList"></ul></div>
+      <div class="grid" style="align-content:start">
+        <div class="card" style="box-shadow:none;border-color:var(--line2)"><h2>资料口径与缺口</h2><div id="homeGaps"></div></div>
+        <div class="card" style="box-shadow:none;border-color:var(--line2)"><h2>怎么用这座工作台</h2>
+          <ol style="margin:0 0 0 18px;padding:0;font-size:13.4px">
+            <li><b>先框架</b>：<a href="#map">思维导图</a> 切到“全部”看 5 章骨架，再逐章展开。</li>
+            <li><b>再理解</b>：每章的<b>交互实验台</b>（四冲程、塔负荷、减压塔解剖）先把“为什么”演一遍。</li>
+            <li><b>背答案</b>：<a href="#qa">思考题全解</a> 勾选“只看手写重点”，先自己说一遍再展开对照。</li>
+            <li><b>练计算</b>：<a href="#calc">大题演算</a> 改参数反复算；<a href="#quiz">自测</a> 错题自动进错题本。</li>
+            <li><b>回原图</b>：任何 <span class="pg">P69</span> 小标签都能打开右侧原图抽屉，不遮挡当前阅读位置。</li>
+          </ol>
+        </div>
+      </div>
     </div>
   </div>
-</div></section>
+</details></section>
   <section class="view" id="view-map"><div class="page-head">
   <div>
     <div class="crumb">思维导图</div>
